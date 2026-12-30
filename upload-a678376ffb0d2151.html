@@ -1,0 +1,3551 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<script>
+// ▼ 사이트 암호: 아래 따옴표 안의 글자를 원하는 암호로 바꿔 주세요.
+window.SITE_PASSWORD = "여기에_암호를_적어_주세요";
+// ※ 암호 화면은 화면만 가릴 뿐이라, 이 파일을 열어 보면 암호와 운임 데이터가 그대로 보입니다.
+</script>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<meta name="theme-color" content="#002060">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="수출운임 조회">
+<title>해상 수출 운임 조회</title>
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/static/pretendard.min.css">
+<style>
+:root{--navy:#002060;--btn:#1d4f8b;--gold:#c39400;--bg:#f4f5f7;--card:#fff;--line:#e3e6eb;--ink:#1f2937;--sub:#4b5563;--mute:#6b7280;--low:#0b6e4f;--warnbg:#fff6e5;--warn:#9a5b00;--up:#c62828;--down:#1f5fd1}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:20px}
+body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.55 Pretendard,"Apple SD Gothic Neo","Malgun Gothic","Noto Sans KR",system-ui,sans-serif;overflow-x:clip}
+[hidden]{display:none!important}
+.top{background:#fff;border-bottom:4px solid var(--navy);box-shadow:inset 0 -1px 0 var(--gold)}
+.top .in{max-width:1200px;margin:0 auto;padding:10px 20px;display:flex;align-items:center;justify-content:space-between;gap:8px 20px;flex-wrap:wrap}
+.logo{font:800 30px/1.1 Arial,"Helvetica Neue",sans-serif;color:var(--gold);letter-spacing:.01em;white-space:nowrap}
+.logo b{color:var(--navy)}
+.tag{font-size:13.5px;color:var(--navy)}
+h1{font-size:20px;line-height:1.3;margin:0 0 6px}
+h2{font-size:17px;margin:0 0 10px}
+.desc{margin:0 0 14px;color:var(--sub);font-size:14px}
+.small{font-size:13px;color:var(--mute)}
+.gate{padding:88px 16px 40px}
+.box{max-width:420px;margin:0 auto;background:var(--card);border:1px solid var(--line);border-radius:10px;padding:18px 18px 20px}
+.fld{display:flex;flex-direction:column;gap:6px;font-size:13.5px;color:var(--sub)}
+input[type=password],select{font:inherit;font-size:16px;min-height:44px;padding:8px 12px;border:1px solid #cfd4da;border-radius:8px;background:#fff;color:var(--ink);width:100%}
+.chk{display:flex;align-items:center;gap:10px;margin:16px 0;font-size:14px;cursor:pointer}
+input[type=checkbox]{width:20px;height:20px;accent-color:var(--btn);margin:0 0 0 4px}
+.btn{font:inherit;font-weight:600;min-height:44px;padding:8px 18px;border-radius:8px;border:1px solid var(--btn);background:var(--btn);color:#fff;cursor:pointer}
+.box .btn{width:100%}
+.btn.ghost{background:#fff;color:var(--btn)}
+:focus-visible{outline:3px solid #8fb3e6;outline-offset:2px}
+.err{color:var(--up);font-size:13.5px;margin:10px 0 0;min-height:1em}
+.app{max-width:1200px;margin:0 auto;padding:24px 20px 40px}
+.head{display:flex;justify-content:space-between;align-items:flex-start;gap:12px;flex-wrap:wrap}
+.card{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:16px 18px;margin-top:14px}
+.filters{display:grid;grid-template-columns:repeat(auto-fit,minmax(160px,1fr));gap:12px}
+.filters label{display:flex;flex-direction:column;gap:5px;font-size:13px;color:var(--sub)}
+.notes{margin:0 0 12px;padding-left:18px;color:var(--sub);font-size:13.5px}
+.notes li{margin:2px 0}
+.scroll{overflow-x:auto;border:1px solid var(--line);border-radius:8px}
+table{border-collapse:collapse;width:100%;font-size:14px}
+th,td{padding:9px 10px;border-bottom:1px solid var(--line);text-align:left;vertical-align:top}
+th{background:#f8f9fb;color:var(--sub);font-weight:600;font-size:12.5px;white-space:nowrap}
+tr:last-child td{border-bottom:0}
+td.n,th.n{text-align:right;white-space:nowrap;font-variant-numeric:tabular-nums}
+td.name{font-weight:600}
+.tot{font-size:15px}
+.low{font-weight:800;color:var(--low)}
+.brk,.reg{display:block;font-size:12px;color:var(--mute);font-weight:400}
+.etc{font-size:13px;max-width:44ch}
+tr.flag td{background:var(--warnbg)}
+.tagx{display:inline-block;font-size:12px;line-height:1.35;padding:2px 7px;border-radius:6px;background:var(--warnbg);color:var(--warn);margin:2px 4px 2px 0}
+.tagx.ok{background:#e7f4ee;color:var(--low)}
+.cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:12px}
+.best{border:1px solid var(--line);border-left:4px solid var(--navy);border-radius:8px;padding:12px 14px}
+.best .k{font-size:13px;color:var(--mute)}
+.best .v{font-size:28px;font-weight:800;color:var(--navy);line-height:1.2;margin:2px 0}
+.best .d{font-size:13.5px}
+.best.none{border-left-color:#c9ced6}.best.none .v{color:var(--warn)}
+.cond{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:10px;margin-top:12px}
+.cond div{background:#f8f9fb;border-radius:8px;padding:10px 12px;font-size:13px}
+.cond b{display:block;color:var(--sub);font-weight:600;margin-bottom:2px}
+.bar{position:relative;display:block;height:5px;border-radius:3px;background:#eceff3;margin-top:4px;min-width:60px}
+.bar i{position:absolute;inset:0 auto 0 0;border-radius:3px;background:var(--btn)}
+.up{color:var(--up)}.down{color:var(--down)}
+pre{background:#f8f9fb;padding:12px;border-radius:8px;white-space:pre-wrap;font:13.5px/1.6 Pretendard,"Malgun Gothic",sans-serif;margin:0 0 10px}
+.row{display:flex;flex-wrap:wrap;gap:10px;align-items:center}
+.upload{background:#f8f9fb;border-radius:8px;padding:12px 14px;display:flex;flex-wrap:wrap;gap:10px 16px;align-items:center}
+.foot{font-size:13.5px;color:var(--sub);margin:18px 2px 0}
+@media(max-width:600px){.logo{font-size:22px}.gate{padding-top:48px}table{font-size:13px}.scroll .name{position:sticky;left:0;background:#fff;width:36vw}tr.flag td.name{background:var(--warnbg)}}
+</style>
+</head>
+<body>
+<header class="top">
+ <div class="in">
+  <div class="logo" aria-label="THE H LOGISTICS">THE <b>H</b> LOGISTICS</div>
+  <div class="tag">해상 수출 운임 · 선사별 최저가</div>
+ </div>
+</header>
+
+<main id="gate" class="gate">
+ <section class="box" aria-label="암호 입력">
+  <h1>해상 수출 운임 조회</h1>
+  <p class="desc">사내 전용입니다. 공유받은 암호를 입력해 주세요.</p>
+  <form id="gateForm">
+   <label class="fld">암호<input type="password" id="pw" autocomplete="current-password"></label>
+   <label class="chk"><input type="checkbox" id="remember" checked> 이 기기에서 암호 기억하기</label>
+   <button type="submit" class="btn">열기</button>
+   <p class="err" id="gateErr" aria-live="polite"></p>
+  </form>
+ </section>
+</main>
+
+<main id="app" class="app" hidden>
+ <div class="head">
+  <div>
+   <h1>해상 수출 최저가 운임 조회</h1>
+   <p class="desc" id="lede"></p>
+  </div>
+  <button type="button" class="btn ghost" id="forget">이 기기에서 암호 지우기</button>
+ </div>
+
+ <section class="card filters">
+  <label>해당월 (운임표 기준)<select id="fMonth"></select></label>
+  <label>POL (선적항)<select id="fPol"></select></label>
+  <label>지역<select id="fRegion"></select></label>
+  <label>POD (도착항)<select id="fPod"></select></label>
+  <label>컨테이너<select id="fCont"><option value="20">20FT</option><option value="40">40FT</option><option value="all">20FT · 40FT</option></select></label>
+ </section>
+
+ <section class="card">
+  <h2>최저가 선사</h2>
+  <div id="bestBody"></div>
+ </section>
+
+ <section class="card">
+  <h2>선사별 운임</h2>
+  <ul class="notes">
+   <li>선택한 컨테이너의 합계가 낮은 순으로 정렬됩니다.</li>
+   <li>도착항별 최저가는 굵게 표시됩니다.</li>
+   <li>운임이 글자(별도문의, 잠정중단, 미정)이거나 LSS·출발항 조건이 확인필요인 운임은 최저가 계산에서 제외되어 맨 아래에 배치됩니다.</li>
+   <li>견적을 낼 운임은 앞의 체크박스로 선택합니다.</li>
+  </ul>
+  <div class="scroll"><table id="rateTable"></table></div>
+  <div class="cond" id="cond"></div>
+ </section>
+
+ <section class="card" id="quote" hidden>
+  <h2>견적 선택</h2>
+  <pre id="quoteText"></pre>
+  <div class="row"><button class="btn" id="copyBtn" type="button">문구 복사</button><button class="btn ghost" id="clearBtn" type="button">선택 비우기</button><span class="small" id="copyNote" aria-live="polite"></span></div>
+ </section>
+
+ <section class="card">
+  <h2 id="trendTitle">같은 구간 월별 최저가 추이</h2>
+  <p class="small" id="trendSub"></p>
+  <div class="scroll"><table id="trendTable"></table></div>
+ </section>
+
+ <section class="card">
+  <h2>운임표 읽는 법</h2>
+  <ul class="notes">
+   <li>운임표에 출발항이 따로 적혀 있지 않아 부산 기준으로 보고, 인천·울산·광양은 기타 칸에 "○○발 +$"로 적힌 금액만 더했습니다. 그 출발항 조건이 없는 도착항은 확인필요로 표시합니다.</li>
+   <li>/TEU 할증은 40FT에 두 배, /VAN 할증은 20FT·40FT 같은 금액입니다. "인천발 $10/20"은 20FT $10, 40FT $20입니다.</li>
+   <li>LSS "별도"는 시트 위쪽 분기 LSS 안내의 지역 금액을 붙였습니다. 선적지에서 내는 USD LSS(동남아·서남아·중동)는 합계에 넣고, 도착지 LSS(중국·홍콩·대만)는 합계에서 빼고 따로 적었습니다.</li>
+   <li>LSS 칸이 비었거나 분기 안내에 그 지역 LSS가 없으면(홍해, 기타포트 등) 확인필요입니다.</li>
+   <li>기타 칸의 도착지 비용(CIS, CAC, DROP-OFF 등)과 DG 할증은 합계에 넣지 않고 원문 그대로 보여 줍니다.</li>
+  </ul>
+  <div class="upload">
+   <label for="fileIn"><b>운임 엑셀 업로드 (KMTC 양식)</b><br><span class="small">월별 시트(예: 2027.1)를 읽어 같은 달은 새 파일 데이터로 바뀝니다. 이 기기 브라우저에만 저장됩니다.</span></label>
+   <input type="file" id="fileIn" accept=".xlsx,.xls">
+   <button type="button" class="btn ghost" id="resetBtn">기본 데이터로 되돌리기</button>
+   <span class="small" id="upNote" aria-live="polite"></span>
+  </div>
+  <p class="small" id="dataNote"></p>
+ </section>
+
+ <p class="foot">부킹 시점에 따라 파트너 또는 선사 담당자와 부킹 가능한 일정 확인이 필요합니다.</p>
+</main>
+
+<script>
+// KMTC 수출 운임표 파서. 시트 하나(2차원 배열)를 운임 행 목록으로 바꾼다.
+// 페이지와 검증 스크립트가 같은 코드를 쓴다.
+var RateParsers = (function () {
+  var POLS = ['부산', '인천', '울산', '광양'];
+  var LSS_RE = /(북중국|남중국|홍콩|대만|동남아|서남아|중동|홍해|멕시코)\s*(?:LSS\s*)?(USD|CNY|TWD)\s*([\d,]+)\s*\/\s*TEU\s*\(?\s*(도착지|선적지)?/g;
+  var ADD_RE = /((?:인천|울산|광양)(?:\s*,\s*(?:인천|울산|광양))*)\s*발\s*\+?\s*\$\s*([\d,]+)\s*(?:\/\s*(TEU|VAN)|\/\s*([\d,]+))?/g;
+
+  function s(v) { return v == null ? '' : String(v).replace(/\s+/g, ' ').trim(); }
+  function num(t) { return Number(String(t).replace(/,/g, '')); }
+
+  function parseMonth(name, title) {
+    var m = /(\d{4})\D+(\d{1,2})/.exec(name) || /(\d{4})년\s*(\d{1,2})월/.exec(title || '');
+    if (!m) return null;
+    var y = +m[1], mo = +m[2];
+    return { key: y + '.' + (mo < 10 ? '0' : '') + mo, label: y + '년 ' + mo + '월' };
+  }
+
+  function parseRate(t) {
+    t = s(t);
+    if (/^\d[\d,]*(\.\d+)?$/.test(t)) return { value: num(t), text: t, ok: true };
+    var m = /^(\d[\d,]*)\s*\((.+)\)$/.exec(t);
+    if (m) return { value: num(m[1]), text: t, ok: false, why: '운임 칸에 "' + m[2] + '" 함께 적힘' };
+    return { value: null, text: t || '(공란)', ok: false, why: t ? '운임 "' + t + '"' : '운임 칸 공란' };
+  }
+
+  // 출발항별 추가 금액: 기타 칸에 적힌 것만 읽는다.
+  function parseAddOns(etc) {
+    var out = {}, m;
+    ADD_RE.lastIndex = 0;
+    while ((m = ADD_RE.exec(etc))) {
+      var a = num(m[2]), r = { src: m[0].replace(/[,\s]+$/, '').trim() };
+      if (m[4]) { r.f20 = a; r.f40 = num(m[4]); }
+      else if (m[3] === 'VAN') { r.f20 = a; r.f40 = a; }
+      else { r.f20 = a; r.f40 = a * 2; }
+      m[1].split(',').forEach(function (p) { out[p.trim()] = r; });
+    }
+    return out;
+  }
+
+  function lssKey(region, pod) {
+    if (/길륭|기륭|카오슝|가오슝|타이충|타이중|대만/.test(pod)) return '대만';
+    if (/홍콩/.test(pod)) return '홍콩';
+    if (/남중국/.test(region)) return '남중국';
+    var k = ['북중국', '동남아', '서남아', '중동', '홍해', '멕시코'];
+    for (var i = 0; i < k.length; i++) if (region.indexOf(k[i]) >= 0) return k[i];
+    return null;
+  }
+
+  // 월별 추이를 맞추기 위한 도착항 이름 정리
+  function podKeys(pod) {
+    var p = pod.replace(/\s*(~\s*\d{1,2}\/\d{1,2}|\d{1,2}\/\d{1,2}\s*~)\s*$/, '').trim();
+    if (/^마닐라/.test(p)) return ['마닐라'];
+    if (/^포트켈랑\s*,\s*페낭$/.test(p)) return ['포트켈랑', '페낭'];
+    p = p.replace(/^칼리파 빈 살만\s*\(바레인\)$/, '칼리파 빈 살만');
+    return [p];
+  }
+  function period(pod) {
+    var m = /(~\s*\d{1,2}\/\d{1,2}|\d{1,2}\/\d{1,2}\s*~)\s*$/.exec(pod);
+    return m ? m[1].replace(/\s/g, '') : '';
+  }
+
+  function parseKmtcSheet(name, rows) {
+    rows = rows.map(function (r) { return (r || []).map(s); });
+    var title = '', lssText = [], dgText = '', hi = -1, col = {};
+    for (var i = 0; i < rows.length; i++) {
+      var line = rows[i].filter(Boolean).join(' ');
+      if (!title && /\d{4}년\s*\d{1,2}월/.test(line)) title = line;
+      var ri = rows[i].indexOf('Region'), pi = rows[i].indexOf('Port of Delivery');
+      if (ri >= 0 && pi >= 0) {
+        hi = i;
+        rows[i].forEach(function (c, j) { if (c) col[c] = j; });
+        break;
+      }
+      if (/LSS/.test(line) && !/DG/.test(line)) lssText.push(line);
+      else if (lssText.length && !/DG/.test(line) && /USD|CNY|TWD/.test(line)) lssText.push(line);
+      if (/DG\s*SURCHARGE/i.test(line)) dgText = line;
+    }
+    var month = parseMonth(name, title);
+    var res = { sheet: name, month: month, title: title, lssText: lssText.join(' / '), dgText: dgText, lss: {}, rows: [], problems: [] };
+    if (!month) res.problems.push('시트 이름에서 월을 읽지 못함');
+    if (hi < 0) { res.problems.push('Region / Port of Delivery 머리글을 찾지 못함'); return res; }
+    var m; LSS_RE.lastIndex = 0;
+    var lj = lssText.join(' ');
+    while ((m = LSS_RE.exec(lj))) res.lss[m[1]] = { cur: m[2], amt: num(m[3]), where: m[4] || '', text: (m[0].replace(/\s+/g, ' ').trim() + (m[4] ? ')' : '')).replace('(선적지)', ' (선적지)').replace('(도착지)', ' (도착지)').replace(/\s+\(/, ' (').replace('  ', ' ') };
+
+    var cR = col['Region'], cP = col['Port of Delivery'], c20 = col['20FT'], c40 = col['40FT'], cL = col['LSS'], cE = col['기타'];
+    var region = '';
+    for (i = hi + 1; i < rows.length; i++) {
+      var r = rows[i];
+      var pod = r[cP] || '';
+      if (r[cR]) region = r[cR];
+      if (!pod) { if (r.some(Boolean)) res.problems.push('도착항 없는 행: ' + r.filter(Boolean).join(' | ')); continue; }
+      var extra = [];
+      for (var j = cE; j < r.length; j++) if (r[j]) extra.push(r[j]);
+      if (cE == null) extra = [];
+      var etc = extra.join(' / ');
+      var lssCell = cL != null ? r[cL] : '';
+      var lk = lssKey(region, pod);
+      var lss;
+      if (/별도/.test(lssCell)) {
+        var q = lk && res.lss[lk];
+        lss = q ? { mode: 'quarter', cur: q.cur, amt: q.amt, where: q.where, text: q.text, ok: true }
+                : { mode: 'missing', ok: false, text: 'LSS 별도 (분기 LSS 안내에 ' + (lk || region) + ' 없음)' };
+      } else if (!lssCell) {
+        lss = { mode: 'blank', ok: false, text: 'LSS 칸 공란' };
+      } else if (/포함/.test(lssCell)) {
+        lss = { mode: 'incl', ok: true, text: 'LSS ' + lssCell };
+      } else {
+        lss = { mode: 'other', ok: false, text: 'LSS ' + lssCell };
+      }
+      res.rows.push({
+        region: region, pod: pod, keys: podKeys(pod), period: period(pod),
+        r20: parseRate(r[c20]), r40: parseRate(r[c40]),
+        lssCell: lssCell, lss: lss, lssKey: lk, etc: etc, addOns: parseAddOns(etc)
+      });
+    }
+    return res;
+  }
+
+  // 출발항 하나를 정해 합계를 낸다. USD로 선적지에서 내는 LSS만 합계에 넣는다.
+  function quote(row, pol) {
+    var flags = [], add = { f20: 0, f40: 0, src: '' };
+    if (pol !== '부산') {
+      if (row.addOns[pol]) add = row.addOns[pol];
+      else flags.push(pol + '발 조건이 운임표에 없음');
+    }
+    var l20 = 0, l40 = 0, lssNote = row.lss.text;
+    if (!row.lss.ok) flags.push(row.lss.text);
+    else if (row.lss.mode === 'quarter') {
+      if (row.lss.cur === 'USD' && row.lss.where !== '도착지') { l20 = row.lss.amt; l40 = row.lss.amt * 2; }
+    }
+    function one(r, a, l) {
+      if (r.value == null) return { total: null, base: null, add: a, lss: l, ok: false, why: r.why };
+      return { total: r.value + a + l, base: r.value, add: a, lss: l, ok: r.ok, why: r.why };
+    }
+    var q20 = one(row.r20, add.f20, l20), q40 = one(row.r40, add.f40, l40);
+    var ok20 = q20.ok && !flags.length, ok40 = q40.ok && !flags.length;
+    return { add: add, lssUsd: l20 > 0, lssNote: lssNote, flags: flags, f20: q20, f40: q40, ok20: ok20, ok40: ok40 };
+  }
+
+  return { POLS: POLS, kmtc: parseKmtcSheet, quote: quote, parseMonth: parseMonth };
+})();
+if (typeof module !== 'undefined') module.exports = RateParsers;
+
+</script>
+<script>
+// KMTC 수출 운임표 (KMTC 운임 - 디에이치해운항공.xlsx 에서 옮김)
+window.BASE_SOURCE = "KMTC 운임 - 디에이치해운항공.xlsx";
+window.BASE_SHEETS = [
+{
+"name": "2027.1",
+"rows": [
+[
+"",
+"2027년 1월 운임"
+],
+[
+"",
+"27년 1분기 LSS : 북중국 CNY 1,350/TEU(도착지), 남중국 CNY 1,350/TEU(도착지), 홍콩 USD 220/TEU(도착지), 대만 TWD 7,300/TEU(도착지)"
+],
+[
+"",
+"                      동남아 USD 220/TEU(선적지), 서남아 LSS USD 250/TEU(선적지), 중동 LSS USD 250/TEU(선적지)"
+],
+[
+"",
+"DG SURCHARGE : 북중국 $50 / $100 , 홍콩, 남중국, 동남아 $100 / $200 , 서남아 $150 / $300 멕시코 위험물 불가 중동, 홍해 $500 / $1000 "
+],
+[
+"",
+"Region",
+"Port of Delivery",
+"20FT",
+"40FT",
+"LSS",
+"기타"
+],
+[
+"",
+"북중국",
+"상해,닝보,대련,신깡 청도,연운항",
+"1",
+"2",
+"별도",
+"인천발 $10/20, 울산발 $30/60 대련, 신깡, 청도, 연운항 선적지 THC 포함"
+],
+[
+"",
+"남중국, 홍콩",
+"황푸, 냔샤, 셰코",
+"300",
+"500",
+"별도",
+"DG SURCHARGE $200/TEU, AFS 면제"
+],
+[
+"",
+"",
+"남중국 (샤먼 등)",
+"300",
+"500",
+"별도"
+],
+[
+"",
+"",
+"홍콩",
+"100",
+"200",
+"별도"
+],
+[
+"",
+"동남아",
+"람차방",
+"450",
+"750",
+"별도",
+"울산발 +$50/TEU"
+],
+[
+"",
+"",
+"방콕",
+"450",
+"750",
+"별도",
+"울산발 +$50/TEU, 도착지 CAC $50/TEU 별도"
+],
+[
+"",
+"",
+"포트켈랑",
+"800",
+"1200",
+"별도",
+"울산발 +$50/TEU, 인천발 +$100/VAN"
+],
+[
+"",
+"",
+"페낭",
+"1200",
+"1800",
+"별도",
+"울산발 +$50/TEU, 인천발 +$100/VAN"
+],
+[
+"",
+"",
+"파시르구당",
+"900",
+"1400",
+"별도",
+"울산발 +$50/TEU, 인천발 +$100/TEU"
+],
+[
+"",
+"",
+"자카르타/수라바야",
+"1000",
+"1500",
+"별도",
+"울산발 +$50/TEU, 인천발 +$100/TEU"
+],
+[
+"",
+"",
+"하이퐁",
+"400",
+"700",
+"별도",
+"울산발 +$50/TEU, 도착지 CIS $120/TEU 별도"
+],
+[
+"",
+"",
+"호치민",
+"450",
+"750",
+"별도",
+"도착지 CIS $100/TEU 별도"
+],
+[
+"",
+"",
+"싱가폴",
+"1100",
+"1700",
+"별도",
+"울산발 +$50/TEU, 인천발 +$100/TEU"
+],
+[
+"",
+"",
+"마닐라(북항)",
+"1000",
+"1800",
+"별도",
+"CAC, IES 별도"
+],
+[
+"",
+"",
+"길륭,카오슝,타이충",
+"650",
+"1000",
+"별도",
+"울산발 +$50/TEU"
+],
+[
+"",
+"서남아",
+"나바샤바, 문드라",
+"2700",
+"3000",
+"별도",
+"인천,울산발 +$100/TEU"
+],
+[
+"",
+"",
+"카라치",
+"2800",
+"3200",
+"별도",
+"인천,울산발 +$100/TEU"
+],
+[
+"",
+"",
+"첸나이,바이작,카투팔리",
+"2700",
+"3000",
+"별도",
+"인천,울산발 +$100/TEU"
+],
+[
+"",
+"",
+"하지라",
+"3500",
+"4200",
+"별도",
+"인천,울산발 +$100/TEU"
+],
+[
+"",
+"",
+"캘커타",
+"3500",
+"5600",
+"별도",
+"인천,울산발 +$100/TEU"
+],
+[
+"",
+"",
+"치타공",
+"3300",
+"5500",
+"별도",
+"인천,울산발 +$100/TEU"
+],
+[
+"",
+"",
+"콜롬보",
+"3500",
+"4200",
+"별도",
+"인천,울산발 +$100/TEU"
+],
+[
+"",
+"중동",
+"코르파칸",
+"7100",
+"9100",
+"별도",
+"인천,울산,광양발 +$100/TEU, 도착지 DROP-OFF CHARGE $500/TEU, CTC $250/VAN 별도 ICD SAJAA IHC : $1250/$1350 (AED 4500/5000) 코파칸 YARD 부족으로 해당 ICD 이동 건에 한해서 트럭키지 추가 발생함."
+],
+[
+"",
+"",
+"두바이(제벨알리)",
+"7100 (IHC 1500)",
+"9100 (IHC 1800)",
+"별도",
+"인천,울산,광양발 +$100/TEU, 도착지 DROP-OFF CHARGE $500/TEU, CTC $250/VAN 별도 ICD SAJAA IHC : $1250/$1350 (AED 4500/5000) 코파칸 YARD 부족으로 해당 ICD 이동 건에 한해서 트럭키지 추가 발생함.",
+"KLF -> JEA 트럭키지 PPD시 운임 (기본적 도착지 CLT부과하며, CLT시 코르파칸과 운임 동일)"
+],
+[
+"",
+"",
+"담맘",
+"10600",
+"14500",
+"별도",
+"인천,울산,광양발 +$100/TEU, 도착지 DROP-OFF CHARGE $500/TEU, CTC $250/VAN 별도 ICD SAJAA IHC : $1250/$1350 (AED 4500/5000) 코파칸 YARD 부족으로 해당 ICD 이동 건에 한해서 트럭키지 추가 발생함."
+],
+[
+"",
+"",
+"소하르",
+"7100",
+"9100",
+"별도",
+"인천,울산,광양발 +$100/TEU, 도착지 DROP-OFF CHARGE $500/TEU, CTC $250/VAN 별도 ICD SAJAA IHC : $1250/$1350 (AED 4500/5000) 코파칸 YARD 부족으로 해당 ICD 이동 건에 한해서 트럭키지 추가 발생함."
+],
+[
+"",
+"",
+"칼리파 빈 살만(바레인)",
+"10600",
+"14500",
+"별도",
+"인천,울산,광양발 +$100/TEU, 도착지 DROP-OFF CHARGE $500/TEU, CTC $250/VAN 별도 ICD SAJAA IHC : $1250/$1350 (AED 4500/5000) 코파칸 YARD 부족으로 해당 ICD 이동 건에 한해서 트럭키지 추가 발생함."
+],
+[
+"",
+"",
+"쿠웨이트, 움카사르",
+"11100",
+"15500",
+"별도",
+"인천,울산,광양발 +$100/TEU, 도착지 DROP-OFF CHARGE $500/TEU, CTC $250/VAN 별도 ICD SAJAA IHC : $1250/$1350 (AED 4500/5000) 코파칸 YARD 부족으로 해당 ICD 이동 건에 한해서 트럭키지 추가 발생함."
+],
+[
+"",
+"홍해",
+"제다",
+"8000",
+"10000",
+"별도",
+"인천,울산,광양발 +$100/TEU"
+],
+[
+"",
+"",
+"소크나",
+"8000",
+"10000",
+"별도",
+"인천,울산,광양발 +$100/TEU"
+],
+[
+"",
+"",
+"아카바",
+"8000",
+"10000",
+"별도",
+"인천,울산,광양발 +$100/TEU, 도착지 EIS $100/TEU 별도"
+],
+[
+"",
+"멕시코",
+"만사니요 상반기",
+"3500",
+"4000",
+"",
+"인천,울산,광양발 +$100/TEU"
+],
+[
+"",
+"",
+"만사니요 하반기",
+"별도문의",
+"별도문의"
+],
+[
+"",
+"기타포트",
+"양곤",
+"2100",
+"3400",
+"별도"
+],
+[
+"",
+"",
+"벨라완, 세마랑",
+"1800",
+"2900",
+"별도"
+],
+[
+"",
+"",
+"시아누크빌",
+"1900",
+"3200",
+"별도"
+],
+[
+"",
+"",
+"프놈펜",
+"1300",
+"2100",
+"별도"
+],
+[
+"",
+"",
+"몸바사(케냐)",
+"잠정중단",
+"잠정중단",
+"",
+"DG SURCHARGE $200/TEU"
+],
+[
+"",
+"",
+"다르살렘(탄자니아)",
+"3500",
+"4500",
+"",
+"DG SURCHARGE $200/TEU"
+]
+]
+},
+{
+"name": "2026.12",
+"rows": [
+[
+"",
+"2026년 12월 운임"
+],
+[
+"",
+"26년 4분기 LSS : 북중국 CNY 1,000/TEU(도착지), 남중국 CNY 1,000/TEU(도착지), 홍콩 USD 170/TEU(도착지), 대만 TWD 5,400/TEU(도착지)"
+],
+[
+"",
+"                      동남아 USD 170/TEU(선적지), 서남아 LSS USD 200/TEU(선적지), 중동 LSS USD 200/TEU(선적지)"
+],
+[
+"",
+"DG SURCHARGE : 북중국 $50 / $100 , 홍콩, 남중국, 동남아 $100 / $200 , 서남아 $150 / $300 멕시코 위험물 불가 중동, 홍해 $500 / $1000 "
+],
+[
+"",
+"Region",
+"Port of Delivery",
+"20FT",
+"40FT",
+"LSS",
+"기타"
+],
+[
+"",
+"북중국",
+"상해,닝보,대련,신깡 청도,연운항",
+"1",
+"2",
+"별도",
+"인천발 $10/20, 울산발 $30/60 대련, 신깡, 청도, 연운항 선적지 THC 포함"
+],
+[
+"",
+"남중국, 홍콩",
+"황푸, 냔샤, 셰코",
+"300",
+"500",
+"별도",
+"DG SURCHARGE $200/TEU, AFS 면제"
+],
+[
+"",
+"",
+"남중국 (샤먼 등)",
+"300",
+"500",
+"별도"
+],
+[
+"",
+"",
+"홍콩",
+"100",
+"200",
+"별도"
+],
+[
+"",
+"동남아",
+"람차방",
+"500",
+"850",
+"별도",
+"울산발 +$50/TEU"
+],
+[
+"",
+"",
+"방콕",
+"500",
+"850",
+"별도",
+"울산발 +$50/TEU, 도착지 CAC $50/TEU 별도"
+],
+[
+"",
+"",
+"포트켈랑",
+"800",
+"1300",
+"별도",
+"울산발 +$50/TEU, 인천발 +$100/VAN"
+],
+[
+"",
+"",
+"페낭",
+"1200",
+"1800",
+"별도",
+"울산발 +$50/TEU, 인천발 +$100/VAN"
+],
+[
+"",
+"",
+"파시르구당",
+"900",
+"1400",
+"별도",
+"울산발 +$50/TEU, 인천발 +$100/TEU"
+],
+[
+"",
+"",
+"자카르타/수라바야",
+"1100",
+"1700",
+"별도",
+"울산발 +$50/TEU, 인천발 +$100/TEU"
+],
+[
+"",
+"",
+"하이퐁",
+"400",
+"700",
+"별도",
+"울산발 +$50/TEU, 도착지 CIS $120/TEU 별도"
+],
+[
+"",
+"",
+"호치민",
+"500",
+"850",
+"별도",
+"도착지 CIS $100/TEU 별도"
+],
+[
+"",
+"",
+"싱가폴",
+"1200",
+"1800",
+"별도",
+"울산발 +$50/TEU, 인천발 +$100/TEU"
+],
+[
+"",
+"",
+"마닐라(북항) ~12/14",
+"800",
+"1300",
+"별도",
+"CAC, IES 별도"
+],
+[
+"",
+"",
+"마닐라(북항) 12/15~",
+"1000",
+"1800",
+"별도",
+"CAC, IES 별도"
+],
+[
+"",
+"",
+"길륭,카오슝,타이충",
+"650",
+"1000",
+"별도",
+"울산발 +$50/TEU"
+],
+[
+"",
+"서남아",
+"나바샤바, 문드라",
+"3000",
+"3400",
+"별도",
+"인천,울산발 +$100/TEU"
+],
+[
+"",
+"",
+"카라치",
+"3100",
+"3600",
+"별도",
+"인천,울산발 +$100/TEU"
+],
+[
+"",
+"",
+"첸나이,바이작,카투팔리",
+"3200",
+"3800",
+"별도",
+"인천,울산발 +$100/TEU"
+],
+[
+"",
+"",
+"하지라",
+"3700",
+"4500",
+"별도",
+"인천,울산발 +$100/TEU"
+],
+[
+"",
+"",
+"캘커타",
+"3500",
+"5600",
+"별도",
+"인천,울산발 +$100/TEU"
+],
+[
+"",
+"",
+"치타공",
+"3300",
+"5500",
+"별도",
+"인천,울산발 +$100/TEU"
+],
+[
+"",
+"",
+"콜롬보",
+"3700",
+"4500",
+"별도",
+"인천,울산발 +$100/TEU"
+],
+[
+"",
+"중동",
+"두바이(제벨알리)",
+"7600",
+"9900",
+"별도",
+"인천,울산,광양발 +$100/TEU, 도착지 DROP-OFF CHARGE $500/TEU, CTC $250/VAN 별도 ICD SAJAA IHC : $1250/$1350 (AED 4500/5000) 코파칸 YARD 부족으로 해당 ICD 이동 건에 한해서 트럭키지 추가 발생함.",
+"KLF -> JEA 트럭키지 PPD시 운임 (기본적 도착지 CLT부과하며, CLT시 코르파칸과 운임 동일)"
+],
+[
+"",
+"",
+"코르파칸",
+"6100",
+"8100",
+"별도",
+"인천,울산,광양발 +$100/TEU, 도착지 DROP-OFF CHARGE $500/TEU, CTC $250/VAN 별도 ICD SAJAA IHC : $1250/$1350 (AED 4500/5000) 코파칸 YARD 부족으로 해당 ICD 이동 건에 한해서 트럭키지 추가 발생함."
+],
+[
+"",
+"",
+"담맘",
+"8800",
+"12500",
+"별도",
+"인천,울산,광양발 +$100/TEU, 도착지 DROP-OFF CHARGE $500/TEU, CTC $250/VAN 별도 ICD SAJAA IHC : $1250/$1350 (AED 4500/5000) 코파칸 YARD 부족으로 해당 ICD 이동 건에 한해서 트럭키지 추가 발생함."
+],
+[
+"",
+"",
+"소하르",
+"6100",
+"8100",
+"별도",
+"인천,울산,광양발 +$100/TEU, 도착지 DROP-OFF CHARGE $500/TEU, CTC $250/VAN 별도 ICD SAJAA IHC : $1250/$1350 (AED 4500/5000) 코파칸 YARD 부족으로 해당 ICD 이동 건에 한해서 트럭키지 추가 발생함."
+],
+[
+"",
+"",
+"칼리파 빈 살만",
+"8800",
+"12500",
+"별도",
+"인천,울산,광양발 +$100/TEU, 도착지 DROP-OFF CHARGE $500/TEU, CTC $250/VAN 별도 ICD SAJAA IHC : $1250/$1350 (AED 4500/5000) 코파칸 YARD 부족으로 해당 ICD 이동 건에 한해서 트럭키지 추가 발생함."
+],
+[
+"",
+"",
+"쿠웨이트, 움카사르",
+"9300",
+"13500",
+"별도",
+"인천,울산,광양발 +$100/TEU, 도착지 DROP-OFF CHARGE $500/TEU, CTC $250/VAN 별도 ICD SAJAA IHC : $1250/$1350 (AED 4500/5000) 코파칸 YARD 부족으로 해당 ICD 이동 건에 한해서 트럭키지 추가 발생함."
+],
+[
+"",
+"홍해",
+"제다",
+"8000",
+"10000",
+"별도",
+"인천,울산,광양발 +$100/TEU"
+],
+[
+"",
+"",
+"소크나",
+"8000",
+"10000",
+"별도",
+"인천,울산,광양발 +$100/TEU"
+],
+[
+"",
+"",
+"아카바",
+"8000",
+"10000",
+"별도",
+"인천,울산,광양발 +$100/TEU, 도착지 EIS $100/TEU 별도"
+],
+[
+"",
+"멕시코",
+"만사니요 상반기",
+"3500",
+"4000",
+"",
+"인천,울산,광양발 +$100/TEU"
+],
+[
+"",
+"",
+"만사니요 하반기",
+"별도문의",
+"별도문의"
+],
+[
+"",
+"기타포트",
+"양곤",
+"2100",
+"3400",
+"별도"
+],
+[
+"",
+"",
+"벨라완, 세마랑",
+"1800",
+"2900",
+"별도"
+],
+[
+"",
+"",
+"시아누크빌",
+"1900",
+"3200",
+"별도"
+],
+[
+"",
+"",
+"프놈펜",
+"1300",
+"2100",
+"별도"
+],
+[
+"",
+"",
+"몸바사(케냐)",
+"잠정중단",
+"잠정중단",
+"",
+"DG SURCHARGE $200/TEU"
+],
+[
+"",
+"",
+"다르살렘(탄자니아)",
+"3500",
+"4500",
+"",
+"DG SURCHARGE $200/TEU"
+]
+]
+},
+{
+"name": "2026.11",
+"rows": [
+[
+"",
+"2026년 11월 운임"
+],
+[
+"",
+"26년 4분기 LSS : 북중국 CNY 1,000/TEU(도착지), 남중국 CNY 1,000/TEU(도착지), 홍콩 USD 170/TEU(도착지), 대만 TWD 5,400/TEU(도착지)"
+],
+[
+"",
+"                      동남아 USD 170/TEU(선적지), 서남아 LSS USD 200/TEU(선적지), 중동 LSS USD 200/TEU(선적지)"
+],
+[
+"",
+"DG SURCHARGE : 북중국 $50 / $100 , 홍콩, 남중국, 동남아 $100 / $200 , 서남아 $150 / $300 멕시코 위험물 불가 중동, 홍해 $500 / $1000 "
+],
+[
+"",
+"Region",
+"Port of Delivery",
+"20FT",
+"40FT",
+"LSS",
+"기타"
+],
+[
+"",
+"북중국",
+"상해,닝보,대련,신깡 청도,연운항",
+"1",
+"2",
+"별도",
+"인천발 $10/20, 울산발 $30/60 대련, 신깡, 청도, 연운항 선적지 THC 포함"
+],
+[
+"",
+"남중국, 홍콩",
+"황푸, 냔샤, 셰코",
+"300",
+"500",
+"별도",
+"DG SURCHARGE $200/TEU, AFS 면제"
+],
+[
+"",
+"",
+"남중국 (샤먼 등)",
+"300",
+"500",
+"별도"
+],
+[
+"",
+"",
+"홍콩",
+"100",
+"200",
+"별도"
+],
+[
+"",
+"동남아",
+"람차방",
+"500",
+"850",
+"별도",
+"울산발 +$50/TEU"
+],
+[
+"",
+"",
+"방콕",
+"500",
+"850",
+"별도",
+"울산발 +$50/TEU, 도착지 CAC $50/TEU 별도"
+],
+[
+"",
+"",
+"포트켈랑, 페낭",
+"800",
+"1300",
+"별도",
+"울산발 +$50/TEU, 인천발 +$100/VAN"
+],
+[
+"",
+"",
+"파시르구당",
+"900",
+"1400",
+"별도",
+"울산발 +$50/TEU, 인천발 +$100/TEU"
+],
+[
+"",
+"",
+"자카르타/수라바야",
+"1200",
+"1800",
+"별도",
+"울산발 +$50/TEU, 인천발 +$100/TEU"
+],
+[
+"",
+"",
+"하이퐁",
+"300",
+"500",
+"별도",
+"울산발 +$50/TEU, 도착지 CIS $120/TEU 별도"
+],
+[
+"",
+"",
+"호치민",
+"500",
+"850",
+"별도",
+"도착지 CIS $100/TEU 별도"
+],
+[
+"",
+"",
+"싱가폴",
+"1200",
+"1800",
+"별도",
+"울산발 +$50/TEU, 인천발 +$100/TEU"
+],
+[
+"",
+"",
+"마닐라(북항, 남항)",
+"550",
+"950",
+"별도",
+"도착지 CAC $150/TEU, IES $300/TEU 별도, 11/25부 GRI 적용, STARSHIP DRACO 2612S부터 (이전 $400/$700)"
+],
+[
+"",
+"",
+"길륭,카오슝,타이충",
+"550",
+"850",
+"별도",
+"울산발 +$50/TEU, 11/15부 GRI 적용 (11/14까지 $350/$550)"
+],
+[
+"",
+"서남아",
+"나바샤바, 문드라",
+"3200",
+"4000",
+"별도",
+"인천,울산발 +$100/TEU"
+],
+[
+"",
+"",
+"카라치",
+"3300",
+"4200",
+"별도",
+"인천,울산발 +$100/TEU"
+],
+[
+"",
+"",
+"첸나이,바이작,카투팔리",
+"3600",
+"4300",
+"별도",
+"인천,울산발 +$100/TEU"
+],
+[
+"",
+"",
+"하지라",
+"3700",
+"4500",
+"별도",
+"인천,울산발 +$100/TEU"
+],
+[
+"",
+"",
+"캘커타",
+"3500",
+"5600",
+"별도",
+"인천,울산발 +$100/TEU"
+],
+[
+"",
+"",
+"치타공",
+"2900",
+"5100",
+"별도",
+"인천,울산발 +$100/TEU"
+],
+[
+"",
+"",
+"콜롬보",
+"3700",
+"4500",
+"별도",
+"인천,울산발 +$100/TEU"
+],
+[
+"",
+"중동",
+"두바이(제벨알리)",
+"6600",
+"8400",
+"별도",
+"인천,울산,광양발 +$100/TEU, 도착지 DROP-OFF CHARGE $500/TEU, CTC $250/VAN 별도 ICD SAJAA IHC : $1250/$1350 (AED 4500/5000) 코파칸 YARD 부족으로 해당 ICD 이동 건에 한해서 트럭키지 추가 발생함.",
+"KLF -> JEA 트럭키지 PPD시 운임 (기본적 도착지 CLT부과하며, CLT시 코르파칸과 운임 동일)"
+],
+[
+"",
+"",
+"코르파칸",
+"5100",
+"6600",
+"별도",
+"인천,울산,광양발 +$100/TEU, 도착지 DROP-OFF CHARGE $500/TEU, CTC $250/VAN 별도 ICD SAJAA IHC : $1250/$1350 (AED 4500/5000) 코파칸 YARD 부족으로 해당 ICD 이동 건에 한해서 트럭키지 추가 발생함."
+],
+[
+"",
+"",
+"담맘",
+"7800",
+"11000",
+"별도",
+"인천,울산,광양발 +$100/TEU, 도착지 DROP-OFF CHARGE $500/TEU, CTC $250/VAN 별도 ICD SAJAA IHC : $1250/$1350 (AED 4500/5000) 코파칸 YARD 부족으로 해당 ICD 이동 건에 한해서 트럭키지 추가 발생함."
+],
+[
+"",
+"",
+"소하르",
+"5100",
+"6600",
+"별도",
+"인천,울산,광양발 +$100/TEU, 도착지 DROP-OFF CHARGE $500/TEU, CTC $250/VAN 별도 ICD SAJAA IHC : $1250/$1350 (AED 4500/5000) 코파칸 YARD 부족으로 해당 ICD 이동 건에 한해서 트럭키지 추가 발생함."
+],
+[
+"",
+"",
+"칼리파 빈 살만",
+"7800",
+"11000",
+"별도",
+"인천,울산,광양발 +$100/TEU, 도착지 DROP-OFF CHARGE $500/TEU, CTC $250/VAN 별도 ICD SAJAA IHC : $1250/$1350 (AED 4500/5000) 코파칸 YARD 부족으로 해당 ICD 이동 건에 한해서 트럭키지 추가 발생함."
+],
+[
+"",
+"",
+"쿠웨이트, 움카사르",
+"8300",
+"12000",
+"별도",
+"인천,울산,광양발 +$100/TEU, 도착지 DROP-OFF CHARGE $500/TEU, CTC $250/VAN 별도 ICD SAJAA IHC : $1250/$1350 (AED 4500/5000) 코파칸 YARD 부족으로 해당 ICD 이동 건에 한해서 트럭키지 추가 발생함."
+],
+[
+"",
+"홍해",
+"제다",
+"잠정중단",
+"잠정중단",
+"별도",
+"인천,울산,광양발 +$100/TEU"
+],
+[
+"",
+"",
+"소크나",
+"잠정중단",
+"잠정중단",
+"별도",
+"인천,울산,광양발 +$100/TEU"
+],
+[
+"",
+"",
+"아카바",
+"잠정중단",
+"잠정중단",
+"별도",
+"인천,울산,광양발 +$100/TEU, 도착지 EIS $100/TEU 별도"
+],
+[
+"",
+"멕시코",
+"만사니요 상반기",
+"4500",
+"5000",
+"",
+"인천,울산,광양발 +$100/TEU"
+],
+[
+"",
+"",
+"만사니요 하반기",
+"별도문의",
+"별도문의"
+],
+[
+"",
+"기타포트",
+"양곤",
+"2100",
+"3400",
+"별도"
+],
+[
+"",
+"",
+"벨라완, 세마랑",
+"1800",
+"2900",
+"별도"
+],
+[
+"",
+"",
+"시아누크빌",
+"1900",
+"3200",
+"별도"
+],
+[
+"",
+"",
+"프놈펜",
+"1300",
+"2100",
+"별도"
+],
+[
+"",
+"",
+"몸바사(케냐)",
+"잠정중단",
+"잠정중단",
+"",
+"DG SURCHARGE $200/TEU"
+],
+[
+"",
+"",
+"다르살렘(탄자니아)",
+"3500",
+"4500",
+"",
+"DG SURCHARGE $200/TEU"
+]
+]
+},
+{
+"name": "2026.10",
+"rows": [
+[
+"",
+"2026년 10월 운임"
+],
+[
+"",
+"26년 4분기 LSS : 북중국 CNY 1,000/TEU(도착지), 남중국 CNY 1,000/TEU(도착지), 홍콩 USD 170/TEU(도착지), 대만 TWD 5,400/TEU(도착지)"
+],
+[
+"",
+"                      동남아 USD 170/TEU(선적지), 서남아 LSS USD 200/TEU(선적지), 중동 LSS USD 200/TEU(선적지)"
+],
+[
+"",
+"DG SURCHARGE : 북중국 $50 / $100 , 홍콩, 남중국, 동남아 $100 / $200 , 서남아 $150 / $300 멕시코 위험물 불가 중동, 홍해 $500 / $1000 "
+],
+[
+"",
+"Region",
+"Port of Delivery",
+"20FT",
+"40FT",
+"LSS",
+"기타"
+],
+[
+"",
+"북중국",
+"상해,닝보,대련,신깡 청도,연운항",
+"1",
+"2",
+"별도",
+"인천발 $10/20, 울산발 $30/60 대련, 신깡, 청도, 연운항 선적지 THC 포함"
+],
+[
+"",
+"남중국, 홍콩",
+"황푸, 냔샤, 셰코",
+"300",
+"500",
+"별도",
+"DG SURCHARGE $200/TEU, AFS 면제"
+],
+[
+"",
+"",
+"남중국 (샤먼 등)",
+"300",
+"500",
+"별도"
+],
+[
+"",
+"",
+"홍콩",
+"100",
+"200",
+"별도"
+],
+[
+"",
+"동남아",
+"람차방",
+"500",
+"850",
+"별도",
+"울산발 +$50/TEU"
+],
+[
+"",
+"",
+"방콕",
+"500",
+"850",
+"별도",
+"울산발 +$50/TEU, 도착지 CAC $50/TEU 별도"
+],
+[
+"",
+"",
+"포트켈랑, 페낭",
+"800",
+"1300",
+"별도",
+"울산발 +$50/TEU, 인천발 +$100/VAN"
+],
+[
+"",
+"",
+"파시르구당",
+"900",
+"1400",
+"별도",
+"울산발 +$50/TEU, 인천발 +$100/TEU"
+],
+[
+"",
+"",
+"자카르타/수라바야",
+"1200",
+"1800",
+"별도",
+"울산발 +$50/TEU, 인천발 +$100/TEU"
+],
+[
+"",
+"",
+"하이퐁",
+"200",
+"400",
+"별도",
+"울산발 +$50/TEU, 도착지 CIS $120/TEU 별도"
+],
+[
+"",
+"",
+"호치민",
+"500",
+"850",
+"별도",
+"도착지 CIS $100/TEU 별도"
+],
+[
+"",
+"",
+"싱가폴",
+"1200",
+"1800",
+"별도",
+"울산발 +$50/TEU, 인천발 +$100/TEU"
+],
+[
+"",
+"",
+"마닐라(북항, 남항)",
+"400",
+"600",
+"별도",
+"도착지 CAC $150/TEU, IES $300/TEU 별도"
+],
+[
+"",
+"",
+"길륭,카오슝,타이충",
+"350",
+"550",
+"별도",
+"울산발 +$50/TEU"
+],
+[
+"",
+"서남아",
+"나바샤바, 문드라",
+"3600",
+"4300",
+"별도",
+"인천,울산발 +$100/TEU"
+],
+[
+"",
+"",
+"카라치",
+"3700",
+"4500",
+"별도",
+"인천,울산발 +$100/TEU"
+],
+[
+"",
+"",
+"첸나이,바이작,카투팔리",
+"3600",
+"4300",
+"별도",
+"인천,울산발 +$100/TEU"
+],
+[
+"",
+"",
+"하지라",
+"3700",
+"4500",
+"별도",
+"인천,울산발 +$100/TEU"
+],
+[
+"",
+"",
+"캘커타",
+"3500",
+"5600",
+"별도",
+"인천,울산발 +$100/TEU"
+],
+[
+"",
+"",
+"치타공",
+"2900",
+"5100",
+"별도",
+"인천,울산발 +$100/TEU"
+],
+[
+"",
+"",
+"콜롬보",
+"3700",
+"4500",
+"별도",
+"인천,울산발 +$100/TEU"
+],
+[
+"",
+"중동",
+"두바이(제벨알리)",
+"6600",
+"8400",
+"별도",
+"인천,울산,광양발 +$100/TEU, 도착지 DROP-OFF CHARGE $500/TEU 별도",
+"KLF -> JEA 트럭키지 PPD시 운임 (기본적 도착지 CLT부과하며, CLT시 코르파칸과 운임 동일)"
+],
+[
+"",
+"",
+"코르파칸",
+"5100",
+"6600",
+"별도",
+"인천,울산,광양발 +$100/TEU, 도착지 DROP-OFF CHARGE $500/TEU 별도"
+],
+[
+"",
+"",
+"담맘",
+"7800",
+"11000",
+"별도",
+"인천,울산,광양발 +$100/TEU, 도착지 DROP-OFF CHARGE $500/TEU 별도"
+],
+[
+"",
+"",
+"소하르",
+"5100",
+"6600",
+"별도",
+"인천,울산,광양발 +$100/TEU, 도착지 DROP-OFF CHARGE $500/TEU 별도"
+],
+[
+"",
+"",
+"칼리파 빈 살만",
+"7800",
+"11000",
+"별도",
+"인천,울산,광양발 +$100/TEU, 도착지 DROP-OFF CHARGE $500/TEU 별도"
+],
+[
+"",
+"",
+"쿠웨이트, 움카사르",
+"8300",
+"12000",
+"별도",
+"인천,울산,광양발 +$100/TEU, 도착지 DROP-OFF CHARGE $500/TEU 별도"
+],
+[
+"",
+"홍해",
+"제다",
+"잠정중단",
+"잠정중단",
+"별도",
+"인천,울산,광양발 +$100/TEU"
+],
+[
+"",
+"",
+"소크나",
+"잠정중단",
+"잠정중단",
+"별도",
+"인천,울산,광양발 +$100/TEU"
+],
+[
+"",
+"",
+"아카바",
+"잠정중단",
+"잠정중단",
+"별도",
+"인천,울산,광양발 +$100/TEU, 도착지 EIS $100/TEU 별도"
+],
+[
+"",
+"멕시코",
+"만사니요 상반기",
+"별도문의",
+"별도문의",
+"",
+"인천,울산,광양발 +$100/TEU"
+],
+[
+"",
+"",
+"만사니요 하반기",
+"별도문의",
+"별도문의"
+],
+[
+"",
+"기타포트",
+"양곤",
+"2100",
+"3400",
+"별도"
+],
+[
+"",
+"",
+"벨라완, 세마랑",
+"1800",
+"2900",
+"별도"
+],
+[
+"",
+"",
+"시아누크빌",
+"1900",
+"3200",
+"별도"
+],
+[
+"",
+"",
+"프놈펜",
+"1300",
+"2100",
+"별도"
+],
+[
+"",
+"",
+"몸바사(케냐)",
+"잠정중단",
+"잠정중단",
+"",
+"DG SURCHARGE $200/TEU"
+],
+[
+"",
+"",
+"다르살렘(탄자니아)",
+"3500",
+"4500",
+"",
+"DG SURCHARGE $200/TEU"
+]
+]
+},
+{
+"name": "2026.9",
+"rows": [
+[
+"",
+"2026년 9월 운임"
+],
+[
+"",
+"26년 3분기 LSS : 북중국 CNY 1,350/TEU(도착지), 남중국 CNY 1,350/TEU(도착지), 홍콩 USD 200/TEU(도착지), 대만 TWD 6,320/TEU(도착지)"
+],
+[
+"",
+"                      동남아 USD 200/TEU(선적지), 서남아 LSS USD 200/TEU(선적지), 중동 LSS USD 200/TEU(선적지)"
+],
+[
+"",
+"DG SURCHARGE : 북중국 $50 / $100 , 홍콩, 남중국, 동남아 $100 / $200 , 서남아 $150 / $300 멕시코 $200 / $400 중동, 홍해 $500 / $1000 "
+],
+[
+"",
+"Region",
+"Port of Delivery",
+"20FT",
+"40FT",
+"LSS",
+"기타"
+],
+[
+"",
+"북중국",
+"상해,닝보,대련,신깡 청도,연운항",
+"1",
+"2",
+"별도",
+"인천발 $10/20, 울산발 $30/60 대련, 신깡, 청도, 연운항 선적지 THC 포함"
+],
+[
+"",
+"남중국, 홍콩",
+"황푸, 냔샤, 셰코",
+"300",
+"500",
+"별도",
+"DG SURCHARGE $200/TEU, AFS 면제"
+],
+[
+"",
+"",
+"남중국 (샤먼 등)",
+"300",
+"500",
+"별도"
+],
+[
+"",
+"",
+"홍콩",
+"100",
+"200",
+"별도"
+],
+[
+"",
+"동남아",
+"람차방",
+"400",
+"750",
+"별도",
+"울산발 +$50/TEU"
+],
+[
+"",
+"",
+"방콕",
+"400",
+"750",
+"별도",
+"울산발 +$50/TEU, 도착지 CAC $50/TEU 별도"
+],
+[
+"",
+"",
+"포트켈랑, 페낭",
+"500",
+"900",
+"별도",
+"울산발 +$50/TEU, 인천발 +$100/VAN"
+],
+[
+"",
+"",
+"파시르구당",
+"600",
+"1000",
+"별도",
+"울산발 +$50/TEU, 인천발 +$100/TEU"
+],
+[
+"",
+"",
+"자카르타/수라바야",
+"550",
+"850",
+"별도",
+"울산발 +$50/TEU, 인천발 +$100/TEU"
+],
+[
+"",
+"",
+"하이퐁",
+"150",
+"300",
+"별도",
+"울산발 +$50/TEU, 도착지 CIS $120/TEU 별도"
+],
+[
+"",
+"",
+"호치민",
+"400",
+"750",
+"별도",
+"도착지 CIS $100/TEU 별도"
+],
+[
+"",
+"",
+"싱가폴",
+"550",
+"900",
+"별도",
+"울산발 +$50/TEU, 인천발 +$100/TEU"
+],
+[
+"",
+"",
+"마닐라(북항, 남항)",
+"100",
+"200",
+"별도",
+"도착지 CAC $150/TEU, IES $300/TEU 별도"
+],
+[
+"",
+"",
+"길륭,카오슝,타이충",
+"250",
+"450",
+"별도",
+"울산발 +$50/TEU"
+],
+[
+"",
+"서남아",
+"나바샤바, 문드라",
+"2300",
+"2800",
+"별도",
+"인천,울산발 +$100/TEU"
+],
+[
+"",
+"",
+"카라치",
+"2400",
+"3000",
+"별도",
+"인천,울산발 +$100/TEU"
+],
+[
+"",
+"",
+"첸나이,바이작,카투팔리",
+"2300",
+"2800",
+"별도",
+"인천,울산발 +$100/TEU"
+],
+[
+"",
+"",
+"하지라",
+"2300",
+"3000",
+"별도",
+"인천,울산발 +$100/TEU"
+],
+[
+"",
+"",
+"캘커타",
+"3000",
+"4800",
+"별도",
+"인천,울산발 +$100/TEU"
+],
+[
+"",
+"",
+"치타공",
+"2400",
+"4300",
+"별도",
+"인천,울산발 +$100/TEU"
+],
+[
+"",
+"",
+"콜롬보",
+"2100",
+"2800",
+"별도",
+"인천,울산발 +$100/TEU"
+],
+[
+"",
+"중동",
+"두바이(제벨알리)",
+"6300",
+"7900",
+"별도",
+"인천,울산,광양발 +$100/TEU, 도착지 DROP-OFF CHARGE $500/TEU 별도",
+"KLF -> JEA 트럭키지 PPD시 운임 (기본적 도착지 CLT부과하며, CLT시 코르파칸과 운임 동일)"
+],
+[
+"",
+"",
+"코르파칸",
+"4800",
+"6100",
+"별도",
+"인천,울산,광양발 +$100/TEU, 도착지 DROP-OFF CHARGE $500/TEU 별도"
+],
+[
+"",
+"",
+"담맘",
+"7500",
+"10500",
+"별도",
+"인천,울산,광양발 +$100/TEU, 도착지 DROP-OFF CHARGE $500/TEU 별도"
+],
+[
+"",
+"",
+"소하르",
+"4800",
+"6100",
+"별도",
+"인천,울산,광양발 +$100/TEU, 도착지 DROP-OFF CHARGE $500/TEU 별도"
+],
+[
+"",
+"",
+"칼리파 빈 살만",
+"7500",
+"10500",
+"별도",
+"인천,울산,광양발 +$100/TEU, 도착지 DROP-OFF CHARGE $500/TEU 별도"
+],
+[
+"",
+"홍해",
+"제다",
+"잠정중단",
+"잠정중단",
+"별도",
+"인천,울산,광양발 +$100/TEU"
+],
+[
+"",
+"",
+"소크나",
+"잠정중단",
+"잠정중단",
+"별도",
+"인천,울산,광양발 +$100/TEU"
+],
+[
+"",
+"",
+"아카바",
+"잠정중단",
+"잠정중단",
+"별도",
+"인천,울산,광양발 +$100/TEU, 도착지 EIS $100/TEU 별도"
+],
+[
+"",
+"멕시코",
+"만사니요 상반기",
+"6000",
+"6500",
+"",
+"인천,울산,광양발 +$100/TEU"
+],
+[
+"",
+"",
+"만사니요 하반기",
+"미정",
+"미정"
+],
+[
+"",
+"기타포트",
+"양곤",
+"1600",
+"2700",
+"별도"
+],
+[
+"",
+"",
+"벨라완, 세마랑",
+"1300",
+"2200",
+"별도"
+],
+[
+"",
+"",
+"시아누크빌",
+"1400",
+"2500",
+"별도"
+],
+[
+"",
+"",
+"프놈펜",
+"1000",
+"1800",
+"별도"
+],
+[
+"",
+"",
+"몸바사(케냐)",
+"2500",
+"3500",
+"",
+"DG SURCHARGE $200/TEU"
+],
+[
+"",
+"",
+"다르살렘(탄자니아)",
+"3000",
+"4000",
+"",
+"DG SURCHARGE $200/TEU"
+]
+]
+},
+{
+"name": "2026.8",
+"rows": [
+[
+"",
+"2026년 8월 운임"
+],
+[
+"",
+"26년 3분기 LSS : 북중국 CNY 1,350/TEU(도착지), 남중국 CNY 1,350/TEU(도착지), 홍콩 USD 200/TEU(도착지), 대만 TWD 6,320/TEU(도착지)"
+],
+[
+"",
+"                      동남아 USD 200/TEU(선적지), 서남아 LSS USD 200/TEU(선적지), 중동 LSS USD 200/TEU(선적지)"
+],
+[
+"",
+"DG SURCHARGE : 북중국 $50 / $100 , 홍콩, 남중국, 동남아 $100 / $200 , 서남아 $150 / $300 멕시코 $200 / $400 중동, 홍해 $500 / $1000 "
+],
+[
+"",
+"Region",
+"Port of Delivery",
+"20FT",
+"40FT",
+"LSS",
+"기타"
+],
+[
+"",
+"북중국",
+"상해,닝보,대련,신깡 청도,연운항",
+"1",
+"2",
+"별도",
+"인천발 $10/20, 울산발 $30/60 대련, 신깡, 청도, 연운항 선적지 THC 포함"
+],
+[
+"",
+"남중국, 홍콩",
+"황푸, 냔샤, 셰코",
+"300",
+"500",
+"별도",
+"DG SURCHARGE $200/TEU, AFS 면제"
+],
+[
+"",
+"",
+"남중국 (샤먼 등)",
+"300",
+"500",
+"별도"
+],
+[
+"",
+"",
+"홍콩",
+"100",
+"200",
+"별도"
+],
+[
+"",
+"동남아",
+"람차방",
+"350",
+"650",
+"별도",
+"울산발 +$50/TEU"
+],
+[
+"",
+"",
+"방콕",
+"350",
+"650",
+"별도",
+"울산발 +$50/TEU, 도착지 CAC $50/TEU 별도"
+],
+[
+"",
+"",
+"포트켈랑, 페낭",
+"450",
+"800",
+"별도",
+"울산발 +$50/TEU, 인천발 +$100/VAN"
+],
+[
+"",
+"",
+"파시르구당",
+"550",
+"900",
+"별도",
+"울산발 +$50/TEU, 인천발 +$100/TEU"
+],
+[
+"",
+"",
+"자카르타/수라바야",
+"500",
+"800",
+"별도",
+"울산발 +$50/TEU, 인천발 +$100/TEU"
+],
+[
+"",
+"",
+"하이퐁",
+"100",
+"200",
+"별도",
+"울산발 +$50/TEU, 도착지 CIS $120/TEU 별도"
+],
+[
+"",
+"",
+"호치민",
+"350",
+"650",
+"별도",
+"도착지 CIS $100/TEU 별도"
+],
+[
+"",
+"",
+"싱가폴",
+"450",
+"800",
+"별도",
+"울산발 +$50/TEU, 인천발 +$100/TEU"
+],
+[
+"",
+"",
+"마닐라(북항, 남항)",
+"50",
+"100",
+"별도",
+"도착지 CAC $150/TEU, IES $300/TEU 별도"
+],
+[
+"",
+"",
+"길륭,카오슝,타이충",
+"250",
+"450",
+"별도",
+"울산발 +$50/TEU"
+],
+[
+"",
+"서남아",
+"나바샤바, 문드라",
+"1700",
+"2300",
+"별도",
+"인천,울산발 +$100/TEU"
+],
+[
+"",
+"",
+"카라치",
+"1800",
+"2500",
+"별도",
+"인천,울산발 +$100/TEU"
+],
+[
+"",
+"",
+"첸나이,바이작,카투팔리",
+"1700",
+"2300",
+"별도",
+"인천,울산발 +$100/TEU"
+],
+[
+"",
+"",
+"하지라",
+"2100",
+"2800",
+"별도",
+"인천,울산발 +$100/TEU"
+],
+[
+"",
+"",
+"캘커타",
+"3000",
+"4800",
+"별도",
+"인천,울산발 +$100/TEU"
+],
+[
+"",
+"",
+"치타공",
+"2400",
+"4300",
+"별도",
+"인천,울산발 +$100/TEU"
+],
+[
+"",
+"",
+"콜롬보",
+"2100",
+"2800",
+"별도",
+"인천,울산발 +$100/TEU"
+],
+[
+"",
+"중동",
+"두바이(제벨알리)",
+"5700",
+"7100",
+"별도",
+"인천,울산,광양발 +$100/TEU",
+"KLF -> JEA 트럭키지 PPD시 운임 (기본적 도착지 CLT부과하며, CLT시 코르파칸과 운임 동일)"
+],
+[
+"",
+"",
+"코르파칸",
+"4200",
+"5300",
+"별도",
+"인천,울산,광양발 +$100/TEU"
+],
+[
+"",
+"",
+"담맘",
+"6500",
+"10000",
+"별도",
+"인천,울산,광양발 +$100/TEU"
+],
+[
+"",
+"",
+"소하르",
+"4200",
+"5300",
+"별도",
+"인천,울산,광양발 +$100/TEU"
+],
+[
+"",
+"",
+"칼리파 빈 살만",
+"6500",
+"10000",
+"별도",
+"인천,울산,광양발 +$100/TEU"
+],
+[
+"",
+"홍해",
+"제다",
+"5000",
+"8000",
+"별도",
+"인천,울산,광양발 +$100/TEU"
+],
+[
+"",
+"",
+"소크나",
+"5000",
+"8000",
+"별도",
+"인천,울산,광양발 +$100/TEU"
+],
+[
+"",
+"",
+"아카바",
+"5000",
+"8000",
+"별도",
+"인천,울산,광양발 +$100/TEU, 도착지 EIS $100/TEU 별도"
+],
+[
+"",
+"멕시코",
+"만사니요 상반기",
+"3600",
+"4000",
+"",
+"인천,울산,광양발 +$100/TEU"
+],
+[
+"",
+"",
+"만사니요 하반기",
+"미정",
+"미정"
+],
+[
+"",
+"기타포트",
+"양곤",
+"1600",
+"2700",
+"별도"
+],
+[
+"",
+"",
+"벨라완, 세마랑",
+"1300",
+"2200",
+"별도"
+],
+[
+"",
+"",
+"시아누크빌",
+"1400",
+"2500",
+"별도"
+],
+[
+"",
+"",
+"프놈펜",
+"1000",
+"1800",
+"별도"
+],
+[
+"",
+"",
+"몸바사(케냐)",
+"2500",
+"3500",
+"",
+"DG SURCHARGE $200/TEU"
+],
+[
+"",
+"",
+"다르살렘(탄자니아)",
+"3000",
+"4000",
+"",
+"DG SURCHARGE $200/TEU"
+]
+]
+},
+{
+"name": "2026.7",
+"rows": [
+[
+"",
+"2026년 7월 운임"
+],
+[
+"",
+"26년 3분기 LSS : 북중국 CNY 1,350/TEU(도착지), 남중국 CNY 1,350/TEU(도착지), 홍콩 USD 200/TEU(도착지), 대만 TWD 6,320/TEU(도착지)"
+],
+[
+"",
+"                      동남아 USD 200/TEU(선적지), 서남아 LSS USD 200/TEU(선적지), 중동 LSS USD 200/TEU(선적지)"
+],
+[
+"",
+"DG SURCHARGE : 북중국 $50 / $100 , 홍콩, 남중국, 동남아 $100 / $200 , 서남아 $150 / $300 멕시코 $200 / $400 중동, 홍해 $500 / $1000 "
+],
+[
+"",
+"Region",
+"Port of Delivery",
+"20FT",
+"40FT",
+"LSS",
+"기타"
+],
+[
+"",
+"북중국",
+"상해,닝보,대련,신깡 청도,연운항",
+"1",
+"2",
+"별도",
+"인천발 $10/20, 울산발 $30/60 대련, 신깡, 청도, 연운항 선적지 THC 포함"
+],
+[
+"",
+"남중국, 홍콩",
+"황푸, 냔샤, 셰코",
+"350",
+"600",
+"별도",
+"DG SURCHARGE $200/TEU, AFS 면제"
+],
+[
+"",
+"",
+"남중국 (샤먼 등)",
+"350",
+"600",
+"별도"
+],
+[
+"",
+"",
+"홍콩",
+"100",
+"200",
+"별도"
+],
+[
+"",
+"동남아",
+"람차방",
+"350",
+"650",
+"별도",
+"울산발 +$50/TEU"
+],
+[
+"",
+"",
+"방콕",
+"350",
+"650",
+"별도",
+"울산발 +$50/TEU, 도착지 CAC $50/TEU 별도"
+],
+[
+"",
+"",
+"포트켈랑, 페낭",
+"400",
+"700",
+"별도",
+"울산발 +$50/TEU, 인천발 +$100/VAN"
+],
+[
+"",
+"",
+"파시르구당",
+"500",
+"800",
+"별도",
+"울산발 +$50/TEU, 인천발 +$100/TEU"
+],
+[
+"",
+"",
+"자카르타/수라바야",
+"400",
+"700",
+"별도",
+"울산발 +$50/TEU, 인천발 +$100/TEU"
+],
+[
+"",
+"",
+"하이퐁",
+"100",
+"200",
+"별도",
+"울산발 +$50/TEU, 도착지 CIS $120/TEU 별도"
+],
+[
+"",
+"",
+"호치민",
+"350",
+"650",
+"별도",
+"도착지 CIS $100/TEU 별도"
+],
+[
+"",
+"",
+"싱가폴",
+"400",
+"700",
+"별도",
+"울산발 +$50/TEU, 인천발 +$100/TEU"
+],
+[
+"",
+"",
+"마닐라(북항, 남항)",
+"50",
+"100",
+"별도",
+"도착지 CAC $150/TEU, IES $300/TEU 별도"
+],
+[
+"",
+"",
+"길륭,카오슝,타이충",
+"250",
+"450",
+"별도",
+"울산발 +$50/TEU"
+],
+[
+"",
+"서남아",
+"나바샤바, 문드라",
+"1800",
+"2400",
+"별도",
+"인천,울산발 +$100/TEU"
+],
+[
+"",
+"",
+"카라치",
+"1900",
+"2600",
+"별도",
+"인천,울산발 +$100/TEU"
+],
+[
+"",
+"",
+"첸나이,바이작,카투팔리",
+"1800",
+"2400",
+"별도",
+"인천,울산발 +$100/TEU"
+],
+[
+"",
+"",
+"하지라",
+"2100",
+"2800",
+"별도",
+"인천,울산발 +$100/TEU"
+],
+[
+"",
+"",
+"캘커타",
+"3000",
+"4800",
+"별도",
+"인천,울산발 +$100/TEU"
+],
+[
+"",
+"",
+"치타공",
+"2400",
+"4300",
+"별도",
+"인천,울산발 +$100/TEU"
+],
+[
+"",
+"",
+"콜롬보",
+"2100",
+"2800",
+"별도",
+"인천,울산발 +$100/TEU"
+],
+[
+"",
+"중동",
+"두바이(제벨알리)",
+"6000",
+"7800",
+"별도",
+"인천,울산,광양발 +$100/TEU",
+"KLF -> JEA 트럭키지 PPD시 운임 (기본적 도착지 CLT부과하며, CLT시 코르파칸과 운임 동일)"
+],
+[
+"",
+"",
+"코르파칸",
+"4500",
+"6000",
+"별도",
+"인천,울산,광양발 +$100/TEU"
+],
+[
+"",
+"",
+"담맘",
+"6500",
+"10000",
+"별도",
+"인천,울산,광양발 +$100/TEU"
+],
+[
+"",
+"",
+"소하르",
+"4500",
+"6000",
+"별도",
+"인천,울산,광양발 +$100/TEU"
+],
+[
+"",
+"",
+"칼리파 빈 살만",
+"6500",
+"10000",
+"별도",
+"인천,울산,광양발 +$100/TEU"
+],
+[
+"",
+"홍해",
+"제다",
+"5000",
+"8000",
+"별도",
+"인천,울산,광양발 +$100/TEU"
+],
+[
+"",
+"",
+"소크나",
+"5000",
+"8000",
+"별도",
+"인천,울산,광양발 +$100/TEU"
+],
+[
+"",
+"",
+"아카바",
+"5000",
+"8000",
+"별도",
+"인천,울산,광양발 +$100/TEU, 도착지 EIS $100/TEU 별도"
+],
+[
+"",
+"멕시코",
+"만사니요 상반기",
+"4800",
+"5200",
+"",
+"인천,울산,광양발 +$100/TEU"
+],
+[
+"",
+"",
+"만사니요 하반기",
+"미정",
+"미정"
+],
+[
+"",
+"기타포트",
+"양곤",
+"1600",
+"2700",
+"별도"
+],
+[
+"",
+"",
+"벨라완, 세마랑",
+"1300",
+"2200",
+"별도"
+],
+[
+"",
+"",
+"시아누크빌",
+"1400",
+"2500",
+"별도"
+],
+[
+"",
+"",
+"프놈펜",
+"1000",
+"1800",
+"별도"
+],
+[
+"",
+"",
+"몸바사(케냐)",
+"2500",
+"3500",
+"",
+"DG SURCHARGE $200/TEU"
+],
+[
+"",
+"",
+"다르살렘(탄자니아)",
+"3000",
+"4000",
+"",
+"DG SURCHARGE $200/TEU"
+]
+]
+},
+{
+"name": "2026.6",
+"rows": [
+[
+"",
+"2026년 6월 운임"
+],
+[
+"",
+"26년 2분기 LSS : 북중국 CNY 360/TEU(도착지), 남중국 CNY 1,080/TEU(도착지), 홍콩 USD 50/TEU(도착지), 대만 TWD 1,590/TEU(도착지)"
+],
+[
+"",
+"                      동남아 USD 50/TEU(선적지), 서남아 LSS USD 100/TEU (선적지)"
+],
+[
+"",
+"DG SURCHARGE : 북중국 $50 / $100 , 홍콩, 남중국, 동남아 $100 / $200 , 서남아 $150 / $300 멕시코 $200 / $400 중동, 홍해 $500 / $1000 "
+],
+[
+"",
+"Region",
+"Port of Delivery",
+"20FT",
+"40FT",
+"LSS",
+"기타"
+],
+[
+"",
+"북중국",
+"상해,닝보,대련,신깡 청도,연운항",
+"1",
+"2",
+"별도",
+"인천발 $10/20, 울산발 $30/60 대련, 신깡, 청도, 연운항 선적지 THC 포함"
+],
+[
+"",
+"남중국, 홍콩",
+"황푸, 냔샤, 셰코",
+"400",
+"700",
+"별도",
+"DG SURCHARGE $200/TEU, AFS 면제"
+],
+[
+"",
+"",
+"남중국 (샤먼 등)",
+"400",
+"700",
+"별도"
+],
+[
+"",
+"",
+"홍콩",
+"200",
+"350",
+"별도"
+],
+[
+"",
+"동남아",
+"람차방",
+"450",
+"800",
+"별도",
+"울산발 +$50/TEU"
+],
+[
+"",
+"",
+"방콕",
+"450",
+"800",
+"별도",
+"울산발 +$50/TEU, 도착지 CAC $50/TEU 별도"
+],
+[
+"",
+"",
+"포트켈랑, 페낭",
+"500",
+"800",
+"별도",
+"울산발 +$50/TEU, 인천발 +$100/VAN"
+],
+[
+"",
+"",
+"파시르구당",
+"600",
+"950",
+"별도",
+"울산발 +$50/TEU, 인천발 +$100/TEU"
+],
+[
+"",
+"",
+"자카르타/수라바야",
+"550",
+"900",
+"별도",
+"울산발 +$50/TEU, 인천발 +$100/TEU"
+],
+[
+"",
+"",
+"하이퐁",
+"250",
+"450",
+"별도",
+"울산발 +$50/TEU, 도착지 CIS $120/TEU 별도"
+],
+[
+"",
+"",
+"호치민",
+"450",
+"800",
+"별도",
+"도착지 CIS $100/TEU 별도"
+],
+[
+"",
+"",
+"싱가폴",
+"500",
+"900",
+"별도",
+"울산발 +$50/TEU, 인천발 +$100/TEU"
+],
+[
+"",
+"",
+"마닐라(북항, 남항)",
+"200",
+"350",
+"별도",
+"도착지 CAC $150/TEU, IES $300/TEU 별도"
+],
+[
+"",
+"",
+"길륭,카오슝,타이충",
+"300",
+"500",
+"별도",
+"울산발 +$50/TEU"
+],
+[
+"",
+"서남아",
+"나바샤바, 문드라",
+"1800",
+"2400",
+"별도",
+"인천,울산발 +$100/TEU"
+],
+[
+"",
+"",
+"카라치",
+"1900",
+"2500",
+"별도",
+"인천,울산발 +$100/TEU"
+],
+[
+"",
+"",
+"첸나이,바이작,카투팔리",
+"1500",
+"1900",
+"별도",
+"인천,울산발 +$100/TEU"
+],
+[
+"",
+"",
+"하지라",
+"2100",
+"2800",
+"별도",
+"인천,울산발 +$100/TEU"
+],
+[
+"",
+"",
+"캘커타",
+"3000",
+"4800",
+"별도",
+"인천,울산발 +$100/TEU"
+],
+[
+"",
+"",
+"치타공",
+"2400",
+"4300",
+"별도",
+"인천,울산발 +$100/TEU"
+],
+[
+"",
+"",
+"콜롬보",
+"2100",
+"2800",
+"별도",
+"인천,울산발 +$100/TEU"
+],
+[
+"",
+"중동",
+"두바이(제벨알리)",
+"5000",
+"7300",
+"",
+"인천,울산,광양발 +$100/TEU",
+"KLF -> JEA 트럭키지 PPD시 운임 (기본적 도착지 CLT부과하며, CLT시 코르파칸과 운임 동일)"
+],
+[
+"",
+"",
+"코르파칸",
+"3500",
+"5500",
+"",
+"인천,울산,광양발 +$100/TEU"
+],
+[
+"",
+"",
+"담맘",
+"6500",
+"10000",
+"",
+"인천,울산,광양발 +$100/TEU"
+],
+[
+"",
+"",
+"소하르",
+"3500",
+"5500",
+"",
+"인천,울산,광양발 +$100/TEU"
+],
+[
+"",
+"",
+"칼리파 빈 살만",
+"6500",
+"10000",
+"",
+"인천,울산,광양발 +$100/TEU"
+],
+[
+"",
+"홍해",
+"제다",
+"4500",
+"7000",
+"",
+"인천,울산,광양발 +$100/TEU"
+],
+[
+"",
+"",
+"소크나",
+"4500",
+"7000",
+"",
+"인천,울산,광양발 +$100/TEU"
+],
+[
+"",
+"",
+"아카바",
+"4500",
+"7000",
+"",
+"인천,울산,광양발 +$100/TEU, 도착지 EIS $100/TEU 별도"
+],
+[
+"",
+"멕시코",
+"만사니요 상반기",
+"3700",
+"4000",
+"",
+"인천,울산,광양발 +$100/TEU"
+],
+[
+"",
+"",
+"만사니요 하반기",
+"미정",
+"미정"
+],
+[
+"",
+"기타포트",
+"양곤",
+"1600",
+"2700",
+"별도"
+],
+[
+"",
+"",
+"벨라완, 세마랑",
+"1300",
+"2200",
+"별도"
+],
+[
+"",
+"",
+"시아누크빌",
+"1400",
+"2500",
+"별도"
+],
+[
+"",
+"",
+"프놈펜",
+"1000",
+"1800",
+"별도"
+],
+[
+"",
+"",
+"몸바사(케냐)",
+"2500",
+"3500",
+"",
+"DG SURCHARGE $200/TEU"
+],
+[
+"",
+"",
+"다르살렘(탄자니아)",
+"3000",
+"4000",
+"",
+"DG SURCHARGE $200/TEU"
+]
+]
+}
+];
+
+</script>
+<script>
+// 해상 수출 운임 조회 화면
+{
+
+const $ = id => document.getElementById(id);
+const esc = v => String(v == null ? '' : v).replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const fmt = n => n == null ? '' : '$' + Number(n).toLocaleString('en-US');
+const STORE = 'thehExportRates.v1';
+const PWKEY = 'thehExportPw.v1';
+const PARSE = { KMTC: RateParsers.kmtc };
+
+// carriers -> monthKey -> parsed sheet
+let DB = {};
+let uploads = {};
+function loadCarrier(carrier, sheets, into) {
+  const out = [];
+  sheets.forEach(sh => {
+    const r = PARSE[carrier](sh.name, sh.rows);
+    if (!r.month || !r.rows.length) { out.push({ sheet: sh.name, skipped: true, problems: r.problems }); return; }
+    r.carrier = carrier;
+    (into[carrier] = into[carrier] || {})[r.month.key] = r;
+    out.push({ sheet: sh.name, month: r.month.label, rows: r.rows.length, problems: r.problems });
+  });
+  return out;
+}
+function rebuild() {
+  DB = {};
+  loadCarrier('KMTC', window.BASE_SHEETS, DB);
+  Object.keys(uploads).forEach(c => loadCarrier(c, uploads[c], DB));
+}
+try { uploads = JSON.parse(localStorage.getItem(STORE) || '{}') || {}; } catch (e) { uploads = {}; }
+rebuild();
+
+const st = Object.assign({ month: '', pol: '부산', region: '', pod: '', cont: '20', sort: 'price', basis: 'total', picked: [] });
+
+function months() {
+  const s = new Set();
+  Object.values(DB).forEach(m => Object.keys(m).forEach(k => s.add(k)));
+  return [...s].sort();
+}
+function monthLabel(k) { for (const c in DB) if (DB[c][k]) return DB[c][k].month.label; return k; }
+function rowsFor(mk) {
+  const out = [];
+  Object.keys(DB).forEach(c => { const sh = DB[c][mk]; if (sh) sh.rows.forEach((r, i) => out.push({ carrier: c, sheet: sh, row: r, idx: i })); });
+  return out;
+}
+function opt(v, label, cur) { return '<option value="' + esc(v) + '"' + (v === cur ? ' selected' : '') + '>' + esc(label) + '</option>'; }
+
+function fillFilters() {
+  const ms = months();
+  if (!ms.includes(st.month)) st.month = ms[ms.length - 1] || '';
+  $('fMonth').innerHTML = ms.slice().reverse().map(k => opt(k, monthLabel(k), st.month)).join('');
+  $('fPol').innerHTML = RateParsers.POLS.map(p => opt(p, p + (p === '부산' ? ' (기본)' : ''), st.pol)).join('');
+  const rs = rowsFor(st.month);
+  const regions = [...new Set(rs.map(x => x.row.region))];
+  if (st.region && !regions.includes(st.region)) st.region = '';
+  $('fRegion').innerHTML = opt('', '전체', st.region) + regions.map(r => opt(r, r, st.region)).join('');
+  const pods = [];
+  rs.filter(x => !st.region || x.row.region === st.region).forEach(x => x.row.keys.forEach(k => { if (!pods.includes(k)) pods.push(k); }));
+  let missing = st.pod && !pods.includes(st.pod);
+  $('fPod').innerHTML = opt('', '전체', st.pod) + pods.map(p => opt(p, p, st.pod)).join('') + (missing ? opt(st.pod, st.pod + ' (이 달 없음)', st.pod) : '');
+  $('fCont').value = st.cont;
+}
+
+function view() {
+  return rowsFor(st.month)
+    .filter(x => (!st.region || x.row.region === st.region) && (!st.pod || x.row.keys.includes(st.pod)))
+    .map(x => Object.assign(x, { q: RateParsers.quote(x.row, st.pol), id: [x.carrier, st.month, x.row.pod, st.pol].join('|') }));
+}
+
+function cellQ(q, which, low) {
+  const f = q['f' + which];
+  const r = which === '20' ? 'r20' : 'r40';
+  if (f.total == null) return '<td class="n">' + esc(f.why ? f.why.replace(/^운임 /, '').replace(/"/g, '') : '') + '</td>';
+  const parts = [fmt(f.base)];
+  if (f.add) parts.push(st.pol + ' ' + fmt(f.add));
+  if (f.lss) parts.push('LSS ' + fmt(f.lss));
+  const ok = q['ok' + which];
+  return '<td class="n"><span class="tot' + (low && ok ? ' low' : '') + '">' + fmt(f.total) + (ok ? '' : ' ※') + '</span>' +
+    (parts.length > 1 ? '<span class="brk">' + esc(parts.join(' + ')) + '</span>' : '') + '</td>';
+}
+
+function render() {
+  const sh0 = Object.values(DB).map(m => m[st.month]).filter(Boolean);
+  const rs = view();
+  const c = st.cont === '40' ? '40' : '20';
+  // lowest per POD key among ok rows
+  const low = { '20': {}, '40': {} };
+  rs.forEach(x => ['20', '40'].forEach(w => {
+    if (!x.q['ok' + w]) return; const k = x.row.keys[0], t = x.q['f' + w].total;
+    if (low[w][k] == null || t < low[w][k]) low[w][k] = t;
+  }));
+  const isLow = (x, w) => x.q['ok' + w] && x.q['f' + w].total === low[w][x.row.keys[0]];
+  let list = rs.slice();
+  if (st.sort === 'price') {
+    list.sort((a, b) => {
+      const ao = a.q['ok' + c] ? 0 : 1, bo = b.q['ok' + c] ? 0 : 1;
+      if (ao !== bo) return ao - bo;
+      const at = a.q['f' + c].total, bt = b.q['f' + c].total;
+      return (at == null ? 1e12 : at) - (bt == null ? 1e12 : bt) || a.idx - b.idx;
+    });
+  }
+  const show20 = st.cont !== '40', show40 = st.cont !== '20';
+  let h = '<thead><tr><th>견적</th><th>선사</th><th>도착항</th>' + (show20 ? '<th class="n">20FT 합계</th>' : '') + (show40 ? '<th class="n">40FT 합계</th>' : '') + '<th>LSS</th><th>기타 (원문)</th><th>확인</th></tr></thead><tbody>';
+  if (!list.length) h += '<tr><td colspan="8">이 조건의 운임이 운임표에 없어요.</td></tr>';
+  list.forEach(x => {
+    const okC = x.q['ok' + c];
+    const flags = x.q.flags.slice();
+    if (show20 && !x.q.f20.ok && x.q.f20.why) flags.push('20FT ' + x.q.f20.why);
+    if (show40 && !x.q.f40.ok && x.q.f40.why) flags.push('40FT ' + x.q.f40.why);
+    const per = x.row.period ? '<span class="tagx ok">기간 ' + esc(x.row.period) + '</span>' : '';
+    const lssTxt = x.row.lss.mode === 'quarter' ? x.row.lss.text + (x.q.lssUsd ? ' · 합계 포함' : ' · 합계 제외') : x.row.lss.text;
+    h += '<tr class="' + (okC ? '' : 'flag') + '"><td><input type="checkbox" aria-label="견적에 넣기" data-id="' + esc(x.id) + '"' + (st.picked.some(p => p.id === x.id) ? ' checked' : '') + '></td>' +
+      '<td>' + esc(x.carrier) + '</td>' +
+      '<td class="name">' + esc(x.row.pod) + '<span class="reg">' + esc(x.row.region) + '</span>' + per + '</td>' +
+      (show20 ? cellQ(x.q, '20', isLow(x, '20')) : '') + (show40 ? cellQ(x.q, '40', isLow(x, '40')) : '') +
+      '<td class="etc">' + esc(lssTxt) + '</td>' +
+      '<td class="etc">' + (x.q.add.src && st.pol !== '부산' ? '<span class="tagx ok">적용: ' + esc(x.q.add.src) + '</span><br>' : '') + esc(x.row.etc || '-') + '</td>' +
+      '<td>' + (flags.length ? flags.map(f => '<span class="tagx">확인필요: ' + esc(f) + '</span>').join('') : '<span class="tagx ok">계산 포함</span>') + '</td></tr>';
+  });
+  $('rateTable').innerHTML = h + '</tbody>';
+  $('rateTable').querySelectorAll('input[type=checkbox]').forEach(cb => cb.addEventListener('change', () => togglePick(cb.dataset.id, cb.checked, list)));
+
+  // best
+  let b = '';
+  if (!st.pod) {
+    const okN = list.filter(x => x.q['ok' + c]).length;
+    b = '<p class="sub">도착항을 고르면 컨테이너별 최저가 선사가 보여요. 지금은 ' + esc(st.region || '전체 지역') + ' 운임 ' + list.length + '행 중 ' + okN + '행이 최저가 계산에 들어가요.</p>';
+  } else {
+    b = '<div class="cards">' + ['20', '40'].filter(w => st.cont === 'all' || st.cont === w).map(w => {
+      const cand = list.filter(x => x.q['ok' + w]).sort((a, z) => a.q['f' + w].total - z.q['f' + w].total);
+      if (!cand.length) {
+        const any = list[0];
+        return '<div class="best none"><div class="k">' + w + 'FT · ' + esc(st.pod) + '</div><div class="v">확인필요</div><div class="d">' + esc(any ? (any.q.flags.concat(any.q['f' + w].why || []).join(', ') || '계산할 수 있는 운임이 없어요') : '이 달 운임표에 없어요') + '</div></div>';
+      }
+      const x = cand[0], f = x.q['f' + w];
+      const br = [fmt(f.base) + ' 운임'];
+      if (f.add) br.push(st.pol + '발 ' + fmt(f.add)); if (f.lss) br.push('LSS ' + fmt(f.lss));
+      return '<div class="best"><div class="k">' + w + 'FT · ' + esc(st.pol) + ' → ' + esc(x.row.pod) + (x.row.period ? ' (' + esc(x.row.period) + ')' : '') + '</div><div class="v">' + fmt(f.total) + '</div><div class="d"><b>' + esc(x.carrier) + '</b> · ' + esc(br.join(' + ')) + (x.row.lss.mode === 'quarter' && !x.q.lssUsd ? ' · ' + esc(x.row.lss.text) + ' 별도' : '') + '</div></div>';
+    }).join('') + '</div>';
+  }
+  $('bestBody').innerHTML = b;
+
+  // conditions of the month
+  $('cond').innerHTML = sh0.map(s => '<div><b>' + esc(s.carrier) + ' ' + esc(s.month.label) + ' 분기 LSS</b>' + esc(s.lssText || '안내 없음') + '</div><div><b>' + esc(s.carrier) + ' DG 할증</b>' + esc(s.dgText || '안내 없음') + '</div>').join('');
+
+  renderTrend();
+  renderQuote();
+  const ms = months(), rows = ms.reduce((n, k) => n + rowsFor(k).length, 0);
+  $('lede').textContent = 'KMTC 수출 운임표 ' + monthLabel(ms[0]) + ' ~ ' + monthLabel(ms[ms.length - 1]) + ' (' + ms.length + '개월, ' + rows + '행) 기준입니다. 운임 엑셀을 업로드하면 해당 월은 그 파일 데이터로 바뀝니다.';
+}
+
+function trendVal(mk, key, w) {
+  const xs = rowsFor(mk).filter(x => x.row.keys.includes(key)).map(x => Object.assign(x, { q: RateParsers.quote(x.row, st.pol) }));
+  if (!xs.length) return { none: true };
+  if (st.basis === 'base') {
+    const rk = w === '20' ? 'r20' : 'r40';
+    const okb = xs.filter(x => x.row[rk].ok);
+    if (okb.length) return { v: Math.min(...okb.map(x => x.row[rk].value)), ok: true, n: xs.length };
+    const nb = xs.find(x => x.row[rk].value != null);
+    if (nb) return { v: nb.row[rk].value, ok: false, why: nb.row[rk].why, n: xs.length };
+    return { text: xs[0].row[rk].text, ok: false, n: xs.length };
+  }
+  const ok = xs.filter(x => x.q['ok' + w]);
+  if (ok.length) { const best = ok.reduce((a, z) => z.q['f' + w].total < a.q['f' + w].total ? z : a); return { v: best.q['f' + w].total, ok: true, n: xs.length }; }
+  const num = xs.find(x => x.q['f' + w].total != null);
+  if (num) return { v: num.q['f' + w].total, ok: false, why: num.q.flags.concat(num.q['f' + w].why || []).join(', '), n: xs.length };
+  return { text: xs[0].row[w === '20' ? 'r20' : 'r40'].text, ok: false, n: xs.length };
+}
+function chg(cur, prev) {
+  if (!cur || !prev || cur.v == null || prev.v == null) return '';
+  const d = cur.v - prev.v; if (!d) return '<span class="brk">변동 없음</span>';
+  return '<span class="brk ' + (d > 0 ? 'up' : 'down') + '">' + (d > 0 ? '▲ ' : '▼ ') + fmt(Math.abs(d)) + '</span>';
+}
+function tv(t) {
+  if (t.none) return '-';
+  if (t.v == null) return esc(t.text);
+  return fmt(t.v) + (t.ok ? '' : ' ※') + (t.n > 1 ? '<span class="brk">기간별 ' + t.n + '개 중 최저</span>' : '');
+}
+function renderTrend() {
+  const ms = months();
+  if (st.pod) {
+    $('trendTitle').textContent = '같은 구간 월별 최저가 추이';
+    $('trendSub').textContent = st.pol + ' → ' + st.pod + ' · ' + (st.basis === 'base' ? '해상운임만 (출발항 할증·LSS 제외)' : '합계 기준') + ' · ※는 확인필요 운임이에요.';
+    const ws = ['20', '40'].filter(w => st.cont === 'all' || st.cont === w);
+    const data = ms.map(k => ({ k, t: ws.map(w => trendVal(k, st.pod, w)) }));
+    const max = Math.max(1, ...data.flatMap(d => d.t.map(t => t.v || 0)));
+    let h = '<thead><tr><th>해당월</th>' + ws.map(w => '<th class="n">' + w + 'FT</th>').join('') + '</tr></thead><tbody>';
+    data.slice().reverse().forEach(d => {
+      const i = data.indexOf(d);
+      h += '<tr><td class="name">' + esc(monthLabel(d.k)) + '</td>' + d.t.map((t, j) => '<td class="n" title="' + esc(t.why || '') + '">' + tv(t) + chg(t, i ? data[i - 1].t[j] : null) + (t.v != null ? '<span class="bar"><i style="width:' + (t.v / max * 100).toFixed(1) + '%"></i></span>' : '') + '</td>').join('') + '</tr>';
+    });
+    $('trendTable').innerHTML = h + '</tbody>';
+  } else {
+    const w = st.cont === '40' ? '40' : '20';
+    $('trendTitle').textContent = '도착항별 월별 운임 추이';
+    $('trendSub').textContent = st.pol + '발 ' + w + 'FT ' + (st.basis === 'base' ? '해상운임만' : '합계') + ' · ' + (st.region || '전체 지역') + ' · ▲▼는 전월 대비, ※는 확인필요 운임이에요.';
+    const keys = [];
+    rowsFor(st.month).filter(x => !st.region || x.row.region === st.region).forEach(x => x.row.keys.forEach(k => { if (!keys.includes(k)) keys.push(k); }));
+    let h = '<thead><tr><th>도착항</th>' + ms.map(k => '<th class="n">' + esc(k) + '</th>').join('') + '</tr></thead><tbody>';
+    keys.forEach(key => {
+      const t = ms.map(k => trendVal(k, key, w));
+      h += '<tr><td class="name">' + esc(key) + '</td>' + t.map((x, i) => '<td class="n" title="' + esc(x.why || '') + '">' + tv(x) + chg(x, i ? t[i - 1] : null) + '</td>').join('') + '</tr>';
+    });
+    $('trendTable').innerHTML = h + '</tbody>';
+  }
+}
+
+function togglePick(id, on, list) {
+  st.picked = st.picked.filter(p => p.id !== id);
+  if (on) {
+    const x = list.find(r => r.id === id);
+    if (x) {
+      const l = [];
+      const line = w => { const f = x.q['f' + w]; if (f.total == null) return w + 'FT ' + x.row[w === '20' ? 'r20' : 'r40'].text; const p = [fmt(f.base)]; if (f.add) p.push(st.pol + '발 ' + fmt(f.add)); if (f.lss) p.push('LSS ' + fmt(f.lss)); return w + 'FT ' + fmt(f.total) + (p.length > 1 ? ' (' + p.join(' + ') + ')' : ''); };
+      l.push('[' + x.carrier + ' · ' + monthLabel(st.month) + '] ' + st.pol + ' → ' + x.row.pod + (x.row.period ? ' (' + x.row.period + ')' : ''));
+      l.push('  ' + line('20') + ' / ' + line('40'));
+      if (x.row.lss.mode === 'quarter' && !x.q.lssUsd) l.push('  LSS: ' + x.row.lss.text + ' 별도');
+      else if (!x.row.lss.ok) l.push('  LSS: 확인필요 (' + x.row.lss.text + ')');
+      if (x.row.etc) l.push('  기타: ' + x.row.etc);
+      if (x.q.flags.length) l.push('  확인필요: ' + x.q.flags.join(', '));
+      st.picked.push({ id, text: l.join('\n') });
+    }
+  }
+  renderQuote();
+}
+function renderQuote() {
+  $('quote').hidden = !st.picked.length;
+  $('quoteText').textContent = st.picked.map(p => p.text).join('\n\n') + (st.picked.length ? '\n\n※ 부킹 시점에 따라 파트너 또는 선사 담당자와 부킹 가능한 일정 확인이 필요합니다.' : '');
+}
+$('copyBtn').addEventListener('click', () => {
+  $('copyNote').textContent = '';
+  navigator.clipboard.writeText($('quoteText').textContent).then(() => { $('copyNote').textContent = '복사했어요.'; }, () => { $('copyNote').textContent = '복사가 막혔어요. 위 문구를 길게 눌러 복사해 주세요.'; });
+});
+$('clearBtn').addEventListener('click', () => { st.picked = []; render(); });
+
+[['fMonth', 'month'], ['fPol', 'pol'], ['fRegion', 'region'], ['fPod', 'pod'], ['fCont', 'cont']].forEach(([id, k]) => {
+  $(id).addEventListener('change', e => {
+    st[k] = e.target.value;
+    if (k === 'region') st.pod = '';
+    if (k === 'pod' && st.pod) { const r = rowsFor(st.month).find(x => x.row.keys.includes(st.pod)); if (r && st.region && r.row.region !== st.region) st.region = r.row.region; }
+    fillFilters(); render();
+  });
+});
+
+function dataNote() {
+  const parts = [];
+  Object.keys(DB).forEach(c => {
+    const ks = Object.keys(DB[c]).sort();
+    const up = uploads[c] ? ' (올린 파일 반영)' : '';
+    parts.push(c + ': ' + ks.map(k => DB[c][k].month.label.replace('년 ', '.').replace('월', '') + ' ' + DB[c][k].rows.length + '행').join(', ') + up);
+  });
+  $('dataNote').textContent = '기본 데이터: ' + window.BASE_SOURCE + '. 들어 있는 운임: ' + parts.join(' / ');
+}
+
+let xlsxP = null;
+function loadXlsx() {
+  if (window.XLSX) return Promise.resolve();
+  if (!xlsxP) xlsxP = new Promise((ok, no) => { const s = document.createElement('script'); s.src = 'https://cdnjs.cloudflare.com/ajax/libs/xlsx/0.18.5/xlsx.full.min.js'; s.onload = ok; s.onerror = () => { xlsxP = null; no(new Error('엑셀 읽기 도구를 불러오지 못했어요.')); }; document.head.appendChild(s); });
+  return xlsxP;
+}
+$('fileIn').addEventListener('change', async e => {
+  const f = e.target.files[0]; if (!f) return;
+  $('upNote').textContent = '읽는 중이에요…';
+  try {
+    await loadXlsx();
+    const wb = XLSX.read(await f.arrayBuffer(), { type: 'array' });
+    const sheets = wb.SheetNames.map(n => ({ name: n, rows: XLSX.utils.sheet_to_json(wb.Sheets[n], { header: 1, defval: '', raw: true, blankrows: false }).map(r => r.map(v => v == null ? '' : String(v))) }));
+    const test = {};
+    const res = loadCarrier('KMTC', sheets, test);
+    const good = res.filter(r => !r.skipped);
+    if (!good.length) { $('upNote').textContent = '이 파일에서 KMTC 양식의 월별 운임표를 찾지 못했어요.'; return; }
+    uploads.KMTC = (uploads.KMTC || []).filter(s => !sheets.some(n => n.name === s.name)).concat(sheets.filter(s => good.some(g => g.sheet === s.name)).map(s => ({ name: s.name, rows: s.rows.filter(r => r.some(v => String(v).trim())) })));
+    try { localStorage.setItem(STORE, JSON.stringify(uploads)); } catch (er) {}
+    rebuild();
+    st.month = months().slice(-1)[0];
+    const probs = good.flatMap(g => g.problems.map(p => g.sheet + ': ' + p));
+    $('upNote').textContent = good.map(g => g.month + ' ' + g.rows + '행').join(', ') + ' 반영했어요.' + (probs.length ? ' 읽지 못한 줄 ' + probs.length + '개: ' + probs.join(' / ') : '');
+    fillFilters(); render(); dataNote();
+  } catch (er) { $('upNote').textContent = '파일을 읽지 못했어요. ' + (er.message || ''); }
+  e.target.value = '';
+});
+$('resetBtn').addEventListener('click', () => {
+  uploads = {}; try { localStorage.removeItem(STORE); } catch (er) {}
+  rebuild(); fillFilters(); render(); dataNote(); $('upNote').textContent = '기본 데이터로 되돌렸어요.';
+});
+
+// 암호 화면 (화면만 가릴 뿐, 데이터는 페이지 소스에서 읽힙니다)
+let started = false;
+function openApp() {
+  $('gate').hidden = true; $('app').hidden = false;
+  if (!started) { started = true; fillFilters(); render(); dataNote(); }
+}
+const PW = String(window.SITE_PASSWORD || '');
+const unset = !PW || PW === '여기에_암호를_적어_주세요';
+let saved = ''; try { saved = localStorage.getItem(PWKEY) || ''; } catch (e) {}
+if (!unset && saved === PW) openApp();
+if (unset) $('gateErr').textContent = '아직 암호가 정해지지 않았어요. config.js 파일에서 암호를 먼저 적어 주세요.';
+$('gateForm').addEventListener('submit', e => {
+  e.preventDefault();
+  if (unset) return;
+  if ($('pw').value !== PW) { $('gateErr').textContent = '암호가 맞지 않아요.'; $('pw').select(); return; }
+  $('gateErr').textContent = '';
+  try { if ($('remember').checked) localStorage.setItem(PWKEY, PW); else localStorage.removeItem(PWKEY); } catch (er) {}
+  $('pw').value = '';
+  openApp();
+});
+$('forget').addEventListener('click', () => {
+  try { localStorage.removeItem(PWKEY); } catch (er) {}
+  $('app').hidden = true; $('gate').hidden = false; $('pw').focus();
+});
+
+}
+
+</script>
+</body>
+</html>
